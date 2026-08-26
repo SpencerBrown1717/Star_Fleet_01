@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starports</title>
+<meta name="description" content="Starports is the global shipping and infrastructure company that moves cargo from any port on Earth to a launch pad. Ships, cranes, docks, trucks, fuel, and land at the Space Coast, Starbase Texas, and Starbase Louisiana.">
+<meta name="theme-color" content="#0c4c71">
+<link rel="canonical" href="https://starports.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Starports">
+<meta property="og:title" content="Starports">
+<meta property="og:description" content="Dock to orbit. We own the whole chain: ships, cranes, docks, trucks, fuel, and land.">
+<meta property="og:url" content="https://starports.ai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c4c71'/%3E%3Cpath d='M4 24h24M8 24V9h16v15M16 9V4' stroke='%23e9f2f7' stroke-width='2' fill='none'/%3E%3Cpath d='M8 9L2 12M24 9l6 3' stroke='%23f07c36' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&display=swap');
+
+/* ============================================================
+   STARPORTS  ·  sea level to orbit
+   ============================================================ */
+:root{
+  --sea:#0c4c71;
+  --sea-2:#0a3f5f;
+  --sea-deep:#073048;
+  --abyss:#03192a;
+  --void:#020609;
+  --foam:#e9f2f7;
+  --foam-74:rgba(233,242,247,.82);
+  --foam-56:rgba(233,242,247,.68);
+  --foam-40:rgba(233,242,247,.56);
+  --foam-20:rgba(233,242,247,.26);
+  --hair:rgba(233,242,247,.13);
+  --hair-2:rgba(233,242,247,.26);
+  --crane:#f07c36;
+  --crane-lo:rgba(240,124,54,.15);
+  --azimuth:#a8cee5;
+  --disp:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(1.15rem,5vw,5.5rem);
+  --maxw:1600px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--foam);
+  font-family:var(--sans);font-weight:300;
+  font-size:clamp(1rem,.4vw + .9rem,1.08rem);line-height:1.66;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:var(--void);
+  background-image:linear-gradient(180deg,
+    var(--sea) 0%, var(--sea-2) 9%, var(--sea-deep) 20%,
+    var(--abyss) 40%, var(--void) 62%, var(--void) 100%);
+  background-repeat:no-repeat;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,figure{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--crane);color:#0a0a0a}
+:focus-visible{outline:2px solid var(--crane);outline-offset:3px}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0}
+.page{position:relative;z-index:1}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:400;background:var(--foam);color:var(--void);padding:.75rem 1.25rem;font-family:var(--mono);font-size:.75rem}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- primitives ---------- */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.band{padding-block:clamp(4.5rem,10vh + 2.5rem,8.5rem)}
+.band--tight{padding-block:clamp(3rem,6vh + 2rem,5.5rem)}
+section{position:relative;scroll-margin-top:clamp(70px,9vh,92px)}
+
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--foam-56);display:flex;align-items:center;gap:.85rem;
+}
+.eyebrow .idx{color:var(--crane)}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--hair);max-width:min(28vw,300px)}
+
+.disp{
+  font-family:var(--disp);font-weight:800;text-transform:uppercase;
+  letter-spacing:-.035em;line-height:.88;text-wrap:balance;
+}
+h2.disp{font-size:clamp(2.6rem,7vw,6.2rem)}
+h3.disp{font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.02em;line-height:.98}
+.lede{font-size:clamp(1.05rem,.6vw + .92rem,1.36rem);line-height:1.58;color:var(--foam-74);max-width:56ch;text-wrap:pretty}
+.small{font-size:.96rem;line-height:1.62;color:var(--foam-56)}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;padding:1.05rem 1.6rem;border:1px solid var(--hair-2);
+  cursor:pointer;background:transparent;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
+}
+.btn .arw{transition:transform .5s var(--ease)}
+.btn:hover{background:var(--foam);color:var(--sea-deep);border-color:var(--foam)}
+.btn:hover .arw{transform:translateX(5px)}
+.btn--solid{background:var(--crane);border-color:var(--crane);color:#120802}
+.btn--solid:hover{background:var(--foam);border-color:var(--foam);color:var(--sea-deep)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---------- line art ---------- */
+.art .ln,.art .ln2,.art .ln3,.art .hot,.art .hull,.art .limb,.art .trace,.art .orbitline{
+  fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;
+}
+.art .ln{stroke:rgba(233,242,247,.82);stroke-width:1.3}
+.art .ln2{stroke:rgba(233,242,247,.46);stroke-width:1.1}
+.art .ln3{stroke:rgba(233,242,247,.24);stroke-width:1}
+.art .hot{stroke:var(--crane);stroke-width:1.6}
+.art .hull{stroke:rgba(233,242,247,.82);stroke-width:1.4;fill:rgba(233,242,247,.05)}
+.art .limb{stroke:rgba(168,206,229,.72);stroke-width:1.4;fill:rgba(12,76,113,.3)}
+.art .trace{stroke:var(--crane);stroke-width:1.4;stroke-dasharray:5 5}
+.art .orbitline{stroke:rgba(168,206,229,.5);stroke-width:1;stroke-dasharray:3 4}
+.art .star{fill:rgba(233,242,247,.5)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:200;border-bottom:1px solid transparent;transition:background .5s var(--ease),border-color .5s var(--ease)}
+.nav.stuck{background:rgba(4,20,34,.92);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom-color:var(--hair)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:clamp(64px,7vh,82px)}
+.brand{display:flex;align-items:center;gap:.7rem;flex-shrink:0}
+.brand svg{width:26px;height:26px}
+.brand__wm{font-family:var(--disp);font-weight:800;font-size:1rem;letter-spacing:.2em;text-transform:uppercase}
+.nav__links{display:flex;align-items:center;gap:clamp(1rem,2.1vw,2.2rem)}
+.nav__links a{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--foam-56);transition:color .3s var(--ease);white-space:nowrap}
+.nav__links a:hover{color:var(--foam)}
+.nav__cta{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--hair-2);padding:.6rem 1.05rem;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.nav__cta:hover{background:var(--crane);border-color:var(--crane);color:#120802}
+@media (max-width:1060px){.nav__links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero__sky{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 100%,rgba(12,76,113,.85),transparent 62%)}
+.hero__skyline{position:absolute;left:0;right:0;bottom:0;z-index:0;opacity:.85;pointer-events:none}
+.hero__skyline svg{width:100%;height:clamp(240px,38vh,430px)}
+.hero__fade{position:absolute;left:0;right:0;bottom:0;height:40vh;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(7,48,72,.22) 55%,rgba(7,48,72,.72))}
+.hero__in{position:relative;z-index:2;width:100%;padding-top:clamp(6.5rem,15vh,10rem);padding-bottom:clamp(2rem,5vh,3.4rem)}
+.hero h1{
+  font-family:var(--disp);font-weight:800;text-transform:uppercase;
+  font-size:clamp(3.4rem,13.5vw,13rem);line-height:.82;letter-spacing:-.045em;
+  margin:clamp(1.4rem,3.6vh,2.4rem) 0 clamp(1.4rem,3vh,2rem);
+}
+.hero h1 em{font-style:normal;color:var(--crane)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,4vw,4.5rem);align-items:end}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.7rem}
+@media (max-width:900px){.hero__grid{grid-template-columns:1fr}}
+.hero__scroll{display:flex;align-items:center;gap:.7rem;margin-top:clamp(1.8rem,4.5vh,2.8rem);font-family:var(--mono);font-size:.63rem;letter-spacing:.24em;text-transform:uppercase;color:var(--foam-56)}
+.hero__scroll i{display:block;width:44px;height:1px;background:var(--hair-2);position:relative;overflow:hidden}
+.hero__scroll i::after{content:"";position:absolute;inset:0;background:var(--crane);animation:sweep 2.8s var(--ease) infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.hero__scroll i::after{animation:none;opacity:.5}}
+
+/* ---------- rail ---------- */
+.rail{border-block:1px solid var(--hair);background:rgba(233,242,247,.028)}
+.rail__grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.rail__cell{padding:clamp(1.4rem,3.2vw,2.4rem) clamp(1rem,2vw,2rem);border-left:1px solid var(--hair)}
+.rail__cell:first-child{border-left:0;padding-left:0}
+.rail__n{font-family:var(--disp);font-weight:800;font-size:clamp(2.4rem,4.4vw,4rem);line-height:.9;letter-spacing:-.04em;display:block;margin-bottom:.55rem;font-variant-numeric:tabular-nums}
+.rail__l{font-family:var(--mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--foam-56);line-height:1.55}
+@media (max-width:860px){
+  .rail__grid{grid-template-columns:repeat(2,1fr)}
+  .rail__cell:nth-child(odd){border-left:0;padding-left:0}
+  .rail__cell:nth-child(n+3){border-top:1px solid var(--hair)}
+}
+
+/* ============================================================
+   the journey  ·  pinned horizontal filmstrip
+   ============================================================ */
+.journey{--stages:6}
+.journey__head{padding-block:clamp(3.5rem,8vh,6rem) clamp(1.4rem,3vh,2.2rem)}
+.journey__head h2{margin-top:clamp(1.2rem,2.6vw,1.8rem)}
+.journey__rail{height:calc(var(--stages) * 78vh)}
+.journey__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.journey__view{flex:1;overflow:hidden;position:relative}
+.journey__track{
+  display:flex;height:100%;width:calc(var(--stages) * 100%);
+  will-change:transform;
+  background:linear-gradient(90deg,#0c4c71 0%,#0a4062 18%,#073048 38%,#04202f 58%,#03141f 78%,#020609 100%);
+}
+.stage{
+  flex:0 0 calc(100% / var(--stages));width:calc(100% / var(--stages));
+  display:flex;align-items:center;
+  padding:clamp(1.4rem,4vh,3rem) var(--pad);
+  transition:opacity .35s linear;
+}
+.stage__inner{width:100%;max-width:var(--maxw);margin-inline:auto;width:100%;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:center}
+.stage__num{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;color:var(--foam-56);margin-bottom:1rem}
+.stage h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.86;font-size:clamp(2.6rem,7.4vw,6.4rem)}
+.stage p{margin-top:clamp(.9rem,2vh,1.4rem);font-size:clamp(1rem,1.35vw,1.28rem);line-height:1.5;color:var(--foam-74);max-width:30ch;text-wrap:pretty}
+.stage__meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:clamp(1.1rem,2.4vh,1.7rem)}
+.stage__meta span{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--foam-56);border:1px solid var(--hair);padding:.34rem .58rem}
+.stage__art{width:100%}
+.stage__art svg{width:100%;height:auto;max-height:52vh}
+
+.journey__hud{border-top:1px solid var(--hair);background:rgba(2,10,18,.42)}
+.hud__bar{height:2px;background:var(--hair);position:relative}
+.hud__bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--crane);display:block}
+.hud__ticks{display:grid;grid-template-columns:repeat(6,1fr)}
+.hud__ticks button{
+  background:transparent;border:0;border-left:1px solid var(--hair);cursor:pointer;text-align:left;
+  padding:.85rem clamp(.5rem,1.4vw,1.1rem);font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--foam-40);transition:color .35s var(--ease),background .35s var(--ease);
+}
+.hud__ticks button:first-child{border-left:0}
+.hud__ticks button b{display:block;font-weight:400;color:var(--foam-40);font-size:.55rem;margin-bottom:.3rem}
+.hud__ticks button:hover{color:var(--foam)}
+.hud__ticks button.on{color:var(--foam);background:var(--crane-lo)}
+.hud__ticks button.on b{color:var(--crane)}
+
+@media (max-width:900px){
+  .journey__rail{height:auto}
+  .journey__pin{position:static;height:auto;overflow:visible}
+  .journey__view{overflow:visible}
+  .journey__track{display:block;width:100%;transform:none !important;
+    background:linear-gradient(180deg,#0c4c71 0%,#0a4062 18%,#073048 38%,#04202f 58%,#03141f 78%,#020609 100%)}
+  .stage{width:100%;max-width:none;padding-block:clamp(2.6rem,7vh,4rem)}
+  .stage__inner{grid-template-columns:1fr;gap:1.6rem}
+  .stage__art svg{max-height:none}
+  .journey__hud{position:sticky;bottom:0;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hud__ticks{grid-template-columns:repeat(6,1fr)}
+  .hud__ticks button{padding:.6rem .3rem;font-size:.5rem;letter-spacing:.08em;text-align:center}
+  .hud__ticks button b{display:none}
+}
+
+/* ============================================================
+   terminals
+   ============================================================ */
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);margin-top:clamp(2.2rem,4vw,3.2rem);border:1px solid var(--hair)}
+.term{background:rgba(3,20,34,.55);padding:clamp(1.5rem,2.8vw,2.4rem);display:flex;flex-direction:column;gap:1rem;transition:background .5s var(--ease)}
+.term:hover{background:rgba(12,76,113,.35)}
+.term__k{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crane)}
+.term h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(1.5rem,2.5vw,2.1rem)}
+.term__sub{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--foam-40);margin-top:-.55rem}
+.term p{font-size:.95rem;line-height:1.6;color:var(--foam-56)}
+.term dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;margin:auto 0 0;padding-top:1rem;border-top:1px solid var(--hair)}
+.term dt{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--foam-40)}
+.term dd{margin:0;font-family:var(--mono);font-size:.64rem;color:var(--foam-74);text-align:right}
+@media (max-width:940px){.terms{grid-template-columns:1fr}}
+
+/* ============================================================
+   network chart
+   ============================================================ */
+.net__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem 2rem;margin-top:clamp(1.4rem,3vw,2.2rem)}
+.net__legend{display:flex;flex-wrap:wrap;gap:1.3rem}
+.net__legend span{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--foam-56)}
+.net__legend i{width:9px;height:9px;border-radius:50%;background:var(--crane)}
+.net__legend i.p2{background:var(--azimuth);width:7px;height:7px}
+.net__legend i.p3{background:transparent;border-top:1px dashed var(--crane);border-radius:0;width:16px;height:1px}
+
+.net__stage{margin-top:clamp(1.8rem,3.5vw,2.8rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(1.2rem,2.6vw,2.2rem);align-items:start}
+.chart{position:relative;border:1px solid var(--hair);overflow:hidden;
+  background:linear-gradient(180deg,rgba(12,76,113,.5),rgba(3,18,32,.85))}
+.chart svg{width:100%;height:auto}
+.chart__corner{position:absolute;top:.8rem;right:.95rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--foam-40);pointer-events:none}
+
+.grat{stroke:rgba(168,206,229,.09);stroke-width:.6;fill:none}
+.grat--major{stroke:rgba(168,206,229,.17);stroke-width:.7;fill:none}
+.land{fill:rgba(2,10,20,.62);stroke:rgba(168,206,229,.32);stroke-width:.6;stroke-linejoin:round}
+.land--inset{fill:rgba(2,12,24,.85);stroke:rgba(168,206,229,.5);stroke-width:.9}
+.lane{fill:none;stroke:rgba(226,240,247,.26);stroke-width:.75}
+.orbit{fill:none;stroke:rgba(240,124,54,.6);stroke-width:.9;stroke-dasharray:4 4}
+.orbit-lbl{font-family:var(--mono);font-size:8px;letter-spacing:.16em;fill:rgba(240,124,54,.9)}
+.pdot{fill:rgba(168,206,229,.9)}
+.choke .pdot{fill:none;stroke:rgba(226,240,247,.9);stroke-width:1.1}
+.plbl{font-family:var(--mono);font-size:7px;letter-spacing:.13em;fill:rgba(226,240,247,.62)}
+.choke .plbl{fill:rgba(226,240,247,.8)}
+.callout{fill:none;stroke:rgba(240,124,54,.65);stroke-width:.8}
+.callout-lead{stroke:rgba(240,124,54,.18);stroke-width:.5;stroke-dasharray:2 4;fill:none}
+.inset-bg{fill:rgba(3,18,32,.94)}
+.inset-frame{fill:none;stroke:rgba(240,124,54,.6);stroke-width:.9}
+.inset-lbl{font-family:var(--mono);font-size:7.2px;letter-spacing:.16em;fill:rgba(226,240,247,.68)}
+.site{cursor:pointer}
+.site .halo{fill:transparent}
+.site .sring{fill:none;stroke:var(--crane);stroke-width:1;opacity:.6;transition:opacity .35s var(--ease)}
+.site .sdot{fill:var(--crane);transition:r .35s var(--ease)}
+.site .slbl{font-family:var(--mono);font-size:8.4px;letter-spacing:.12em;fill:rgba(226,240,247,.9);transition:fill .35s var(--ease)}
+.site:hover .sring,.site.on .sring{opacity:1}
+.site:hover .sdot,.site.on .sdot{r:4.4}
+.site:hover .slbl,.site.on .slbl{fill:#fff}
+.pulse{stroke:var(--crane);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:pulse 3.4s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.8}70%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.25}}
+
+.dossier{border:1px solid var(--hair);background:rgba(3,20,34,.6);padding:clamp(1.3rem,2.3vw,1.7rem);position:sticky;top:96px}
+.dossier__k{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crane);margin-bottom:.85rem}
+.dossier h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.94;font-size:1.6rem;margin-bottom:.4rem}
+.dossier__sub{font-family:var(--mono);font-size:.61rem;letter-spacing:.12em;text-transform:uppercase;color:var(--foam-40);margin-bottom:1rem}
+.dossier__body{font-size:.93rem;line-height:1.6;color:var(--foam-56);margin-bottom:1.1rem}
+.dossier dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;border-top:1px solid var(--hair);padding-top:.95rem;margin:0}
+.dossier dt{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--foam-40)}
+.dossier dd{margin:0;font-family:var(--mono);font-size:.64rem;color:var(--foam-74);text-align:right}
+@media (max-width:1020px){.net__stage{grid-template-columns:1fr}.dossier{position:static}}
+@media (max-width:760px){.site .slbl{font-size:11px}.site .halo{r:24}}
+
+/* ============================================================
+   fleet / assets / consortium / scale / contact / footer
+   ============================================================ */
+.fleet{border-block:1px solid var(--hair);background:linear-gradient(180deg,rgba(12,76,113,.22),transparent)}
+.fleet__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(1.6rem,4vw,4.5rem);align-items:center}
+.fleet__wm{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.84;font-size:clamp(3rem,9.5vw,8.5rem)}
+.fleet__wm em{font-style:normal;color:var(--crane)}
+@media (max-width:900px){.fleet__in{grid-template-columns:1fr}}
+
+.assets{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);margin-top:clamp(2.2rem,4vw,3.2rem);border:1px solid var(--hair)}
+.asset{background:rgba(3,18,32,.5);padding:clamp(1.3rem,2.2vw,1.9rem);transition:background .45s var(--ease)}
+.asset:hover{background:rgba(240,124,54,.09)}
+.asset h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(1.15rem,1.7vw,1.5rem);margin-bottom:.5rem}
+.asset p{font-size:.9rem;line-height:1.55;color:var(--foam-56)}
+.asset__n{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--foam-20);display:block;margin-bottom:1.1rem}
+@media (max-width:1000px){.assets{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.assets{grid-template-columns:1fr}}
+
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:clamp(2rem,3.6vw,3rem)}
+.fig{background:rgba(3,18,32,.5);padding:clamp(1.4rem,2.6vw,2.2rem)}
+.fig b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(2rem,3.6vw,3.4rem);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:.6rem}
+.fig span{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--foam-56);line-height:1.55;display:block}
+@media (max-width:800px){.figs{grid-template-columns:1fr}}
+.punch{margin-top:clamp(1.8rem,3.4vw,2.8rem);font-family:var(--disp);font-weight:600;text-transform:none;font-size:clamp(1.4rem,2.9vw,2.5rem);line-height:1.15;letter-spacing:-.025em;max-width:30ch;text-wrap:balance}
+.punch em{font-style:normal;color:var(--crane)}
+
+.consort{border-block:1px solid var(--hair);background:rgba(233,242,247,.028)}
+.consort__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(1.6rem,4vw,4.5rem);align-items:center}
+.consort__list{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.consort__list span{font-family:var(--mono);font-size:.61rem;letter-spacing:.13em;text-transform:uppercase;color:var(--foam-56);border:1px solid var(--hair);padding:.45rem .7rem}
+@media (max-width:900px){.consort__in{grid-template-columns:1fr}}
+
+.cta__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.76fr);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(1.8rem,3.4vw,2.8rem)}
+.cta__mail{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.7rem;font-family:var(--mono);
+  font-size:clamp(.85rem,1.5vw,1.05rem);letter-spacing:.06em;border-bottom:1px solid var(--hair-2);padding-bottom:.5rem;
+  transition:border-color .35s var(--ease),color .35s var(--ease)}
+.cta__mail:hover{border-color:var(--crane);color:var(--crane)}
+.routes{border-top:1px solid var(--hair)}
+.routes li{border-bottom:1px solid var(--hair);padding:1rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem}
+.routes b{font-weight:400;font-size:1rem}
+.routes span{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--foam-40);text-align:right}
+@media (max-width:900px){.cta__grid{grid-template-columns:1fr}}
+
+.foot{border-top:1px solid var(--hair);padding-block:clamp(3rem,6vw,4.5rem) 2.4rem}
+.foot__top{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,.6fr));gap:clamp(1.8rem,4vw,3.5rem);padding-bottom:clamp(2.2rem,4.5vw,3.2rem);border-bottom:1px solid var(--hair)}
+.foot__mark{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5.2rem);line-height:.86;letter-spacing:-.045em;color:var(--foam-20)}
+.foot h4{font-family:var(--mono);font-size:.61rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--foam-40);margin-bottom:1rem}
+.foot li{margin-bottom:.55rem}
+.foot li a{font-size:.93rem;color:var(--foam-74);transition:color .3s var(--ease)}
+.foot li a:hover{color:var(--crane)}
+.foot__bot{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;justify-content:space-between;padding-top:1.7rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--foam-40)}
+.foot__note{max-width:80ch;margin-top:1.5rem;font-size:.72rem;line-height:1.85;color:var(--foam-40);font-family:var(--sans);text-transform:none;letter-spacing:.01em}
+@media (max-width:820px){.foot__top{grid-template-columns:1fr 1fr}.foot__mark{grid-column:1 / -1}}
+
+@media (min-width:1900px){:root{--pad:7rem}}
+@media print{#sky,.hero__skyline,.hero__sky{display:none}body{background:#fff;color:#111}.nav{position:static}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Starports",
+  "url":"https://starports.ai/",
+  "email":"contact@starports.ai",
+  "slogan":"Dock to orbit.",
+  "description":"Starports is a global shipping and infrastructure company. It owns and operates the ships, cranes, docks, trucks, propellant, and land that move cargo from any port on Earth to a launch pad, at the Space Coast in Florida, Starbase in Texas, and Starbase Louisiana at Pecan Island.",
+  "foundingDate":"2026",
+  "areaServed":"Worldwide",
+  "knowsAbout":["marine terminal operations","container shipping","heavy lift logistics","spaceport infrastructure","propellant supply","industrial land development","port authority partnerships"],
+  "subOrganization":{"@type":"Organization","name":"Star Fleet","description":"The Starports vessel arm. Ships, barges, and tugs that bring the world to the starport."}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Starports home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 25h26M8 25V10h16v15M16 10V4"/>
+        <path d="M8 10 1.5 13.5M24 10l6.5 3.5" stroke="#f07c36"/>
+      </svg>
+      <span class="brand__wm">Starports</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#journey">The chain</a>
+      <a href="#terminals">Terminals</a>
+      <a href="#network">Network</a>
+      <a href="#fleet">Star Fleet</a>
+      <a href="#assets">What we own</a>
+    </nav>
+    <a class="nav__cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="hero__sky"></div>
+  <div class="hero__skyline" data-art="skyline"><svg viewBox="0 0 1600 340" class="art skyline" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice">
+<line class="ln3" x1="0.0" y1="306.0" x2="1600.0" y2="306.0"/>
+<line class="ln3" x1="0.0" y1="318.0" x2="1600.0" y2="318.0"/>
+<line class="ln3" x1="0.0" y1="330.0" x2="1600.0" y2="330.0"/>
+<line class="ln2" x1="0.0" y1="290.0" x2="1600.0" y2="290.0"/>
+<line class="ln2" x1="94.0" y1="290.0" x2="94.0" y2="140.0"/>
+<line class="ln2" x1="286.0" y1="290.0" x2="286.0" y2="140.0"/>
+<line class="ln2" x1="94.0" y1="140.0" x2="286.0" y2="140.0"/>
+<line class="ln2" x1="94.0" y1="140.0" x2="-56.0" y2="158.0"/>
+<line class="ln2" x1="286.0" y1="140.0" x2="356.0" y2="140.0"/>
+<line class="ln2" x1="190.0" y1="140.0" x2="190.0" y2="82.0"/>
+<line class="ln3" x1="190.0" y1="82.0" x2="-56.0" y2="158.0"/>
+<line class="ln3" x1="190.0" y1="82.0" x2="356.0" y2="140.0"/>
+<line class="ln3" x1="94.0" y1="290.0" x2="116.0" y2="140.0"/>
+<line class="ln3" x1="286.0" y1="290.0" x2="264.0" y2="140.0"/>
+<rect class="ln3" x="1.0" y="136.0" width="26.0" height="10.0"/>
+<line class="ln2" x1="431.7" y1="290.0" x2="431.7" y2="152.0"/>
+<line class="ln2" x1="608.3" y1="290.0" x2="608.3" y2="152.0"/>
+<line class="ln2" x1="431.7" y1="152.0" x2="608.3" y2="152.0"/>
+<line class="ln2" x1="431.7" y1="152.0" x2="293.7" y2="168.6"/>
+<line class="ln2" x1="608.3" y1="152.0" x2="672.7" y2="152.0"/>
+<line class="ln2" x1="520.0" y1="152.0" x2="520.0" y2="98.6"/>
+<line class="ln3" x1="520.0" y1="98.6" x2="293.7" y2="168.6"/>
+<line class="ln3" x1="520.0" y1="98.6" x2="672.7" y2="152.0"/>
+<line class="ln3" x1="431.7" y1="290.0" x2="451.9" y2="152.0"/>
+<line class="ln3" x1="608.3" y1="290.0" x2="588.1" y2="152.0"/>
+<rect class="ln3" x="346.1" y="148.0" width="23.9" height="9.2"/>
+<line class="ln2" x1="779.2" y1="290.0" x2="779.2" y2="132.5"/>
+<line class="ln2" x1="980.8" y1="290.0" x2="980.8" y2="132.5"/>
+<line class="ln2" x1="779.2" y1="132.5" x2="980.8" y2="132.5"/>
+<line class="ln2" x1="779.2" y1="132.5" x2="621.7" y2="151.4"/>
+<line class="ln2" x1="980.8" y1="132.5" x2="1054.3" y2="132.5"/>
+<line class="ln2" x1="880.0" y1="132.5" x2="880.0" y2="71.6"/>
+<line class="ln3" x1="880.0" y1="71.6" x2="621.7" y2="151.4"/>
+<line class="ln3" x1="880.0" y1="71.6" x2="1054.3" y2="132.5"/>
+<line class="ln3" x1="779.2" y1="290.0" x2="802.3" y2="132.5"/>
+<line class="ln3" x1="980.8" y1="290.0" x2="957.7" y2="132.5"/>
+<rect class="ln3" x="681.6" y="128.5" width="27.3" height="10.5"/>
+<line class="ln2" x1="1157.8" y1="290.0" x2="1157.8" y2="146.0"/>
+<line class="ln2" x1="1342.2" y1="290.0" x2="1342.2" y2="146.0"/>
+<line class="ln2" x1="1157.8" y1="146.0" x2="1342.2" y2="146.0"/>
+<line class="ln2" x1="1157.8" y1="146.0" x2="1013.8" y2="163.3"/>
+<line class="ln2" x1="1342.2" y1="146.0" x2="1409.4" y2="146.0"/>
+<line class="ln2" x1="1250.0" y1="146.0" x2="1250.0" y2="90.3"/>
+<line class="ln3" x1="1250.0" y1="90.3" x2="1013.8" y2="163.3"/>
+<line class="ln3" x1="1250.0" y1="90.3" x2="1409.4" y2="146.0"/>
+<line class="ln3" x1="1157.8" y1="290.0" x2="1179.0" y2="146.0"/>
+<line class="ln3" x1="1342.2" y1="290.0" x2="1321.0" y2="146.0"/>
+<rect class="ln3" x="1068.6" y="142.0" width="25.0" height="9.6"/>
+<line class="ln2" x1="1437.4" y1="290.0" x2="1437.4" y2="161.0"/>
+<line class="ln2" x1="1602.6" y1="290.0" x2="1602.6" y2="161.0"/>
+<line class="ln2" x1="1437.4" y1="161.0" x2="1602.6" y2="161.0"/>
+<line class="ln2" x1="1437.4" y1="161.0" x2="1308.4" y2="176.5"/>
+<line class="ln2" x1="1602.6" y1="161.0" x2="1662.8" y2="161.0"/>
+<line class="ln2" x1="1520.0" y1="161.0" x2="1520.0" y2="111.1"/>
+<line class="ln3" x1="1520.0" y1="111.1" x2="1308.4" y2="176.5"/>
+<line class="ln3" x1="1520.0" y1="111.1" x2="1662.8" y2="161.0"/>
+<line class="ln3" x1="1437.4" y1="290.0" x2="1456.4" y2="161.0"/>
+<line class="ln3" x1="1602.6" y1="290.0" x2="1583.6" y2="161.0"/>
+<rect class="ln3" x="1357.5" y="157.0" width="22.4" height="8.6"/>
+<path class="hull" d="M300 290 L318 256 H660 C700 256 730 268 748 282 L746 290 Z"/>
+<rect class="ln3" x="360.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="360.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="360.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="385.5" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="385.5" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="385.5" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="411.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="411.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="411.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="436.5" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="436.5" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="436.5" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="462.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="462.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="462.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="487.5" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="487.5" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="487.5" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="513.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="513.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="513.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="538.5" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="538.5" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="538.5" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="564.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="564.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="564.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="589.5" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="589.5" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="589.5" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="615.0" y="243.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="615.0" y="231.0" width="24.0" height="11.0"/>
+<rect class="ln3" x="615.0" y="218.5" width="24.0" height="11.0"/>
+<rect class="ln3" x="322.0" y="222.0" width="42.0" height="34.0"/>
+<rect class="ln3" x="334.0" y="208.0" width="15.0" height="14.0"/>
+<rect class="ln3" x="1000.0" y="264.0" width="30.0" height="26.0"/>
+<rect class="ln3" x="1034.0" y="264.0" width="30.0" height="26.0"/>
+<rect class="ln3" x="1068.0" y="264.0" width="30.0" height="26.0"/>
+<rect class="ln3" x="1017.0" y="238.0" width="30.0" height="26.0"/>
+<rect class="ln3" x="1051.0" y="238.0" width="30.0" height="26.0"/>
+</svg></div>
+  <div class="hero__fade"></div>
+  <div class="wrap hero__in">
+    <p class="eyebrow"><span class="idx">&#9679;</span> Global shipping and starport infrastructure</p>
+    <h1>Dock to<br><em>orbit.</em></h1>
+    <div class="hero__grid">
+      <p class="lede">Ships, cranes, trucks, docks, and fuel. Everything between a factory floor and a launch pad, owned and run by one company.</p>
+      <div>
+        <p class="small">Three terminals on the Gulf and Atlantic coasts. One fleet that brings the world to them. No handoffs in between.</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#journey">Follow the cargo <span class="arw">&#8595;</span></a>
+          <a class="btn" href="#terminals">See the terminals</a>
+        </div>
+      </div>
+    </div>
+    <p class="hero__scroll"><i></i> Scroll</p>
+  </div>
+</section>
+
+<!-- ============================ RAIL ============================ -->
+<section class="rail" aria-label="At a glance">
+  <div class="wrap">
+    <div class="rail__grid">
+      <div class="rail__cell rv"><span class="rail__n" data-count="3">0</span><span class="rail__l">Terminals on the<br>Gulf and Atlantic</span></div>
+      <div class="rail__cell rv"><span class="rail__n" data-count="1">0</span><span class="rail__l">Company from the<br>dock to the pad</span></div>
+      <div class="rail__cell rv"><span class="rail__n" data-count="6">0</span><span class="rail__l">Steps in the chain,<br>all of them ours</span></div>
+      <div class="rail__cell rv"><span class="rail__n" data-count="0">0</span><span class="rail__l">Handoffs to anyone<br>else in between</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ JOURNEY ============================ -->
+<section class="journey" id="journey">
+  <div class="wrap journey__head">
+    <p class="eyebrow rv"><span class="idx">01</span> The chain</p>
+    <h2 class="disp rv">A box leaves a factory.<br>We take it the rest of the way.</h2>
+  </div>
+
+  <div class="journey__rail" id="jrail">
+    <div class="journey__pin">
+      <div class="journey__view">
+        <div class="journey__track" id="jtrack">
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 01</p>
+                <h3>Berth</h3>
+                <p>The ship comes alongside. Pilot aboard, tugs made fast, deepwater berth waiting.</p>
+                <div class="stage__meta"><span>Pilotage</span><span>Tugs</span><span>Deepwater</span></div>
+              </div>
+              <div class="stage__art" data-art="berth"><svg viewBox="0 150 480 116" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="238.0" x2="480.0" y2="238.0"/>
+<line class="ln2" x1="0.0" y1="247.0" x2="480.0" y2="247.0"/>
+<line class="ln2" x1="0.0" y1="256.0" x2="480.0" y2="256.0"/>
+<path class="ln3" d="M0 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M34 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M68 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M102 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M136 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M170 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M204 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M238 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M272 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M306 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M340 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M374 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M408 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M442 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M476 251.0 q7 -3.5 14 0"/>
+<path class="ln" d="M356 238 H480 M356 238 V216 H480"/>
+<rect class="ln" x="374.0" y="208.0" width="7.0" height="8.0"/>
+<rect class="ln" x="410.0" y="208.0" width="7.0" height="8.0"/>
+<rect class="ln" x="446.0" y="208.0" width="7.0" height="8.0"/>
+<path class="hull" d="M36 238 L50 206 H278 C302 206 322 216 334 228 L332 238 Z"/>
+<rect class="ln" x="58.0" y="172.0" width="44.0" height="34.0"/>
+<rect class="ln" x="72.0" y="158.0" width="16.0" height="14.0"/>
+<rect class="ln2" x="112.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="112.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="112.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="182.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="182.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="hot" x="182.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="168.5" width="22.0" height="11.0"/>
+<path class="ln3" d="M330 222 Q352 214 374 210"/>
+<path class="ln3" d="M300 208 Q346 202 410 210"/>
+<path class="ln3" d="M446 176 V208 M440 176 H452"/>
+</svg></div>
+            </div>
+          </article>
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 02</p>
+                <h3>Discharge</h3>
+                <p>Our cranes take it off. Ship to shore in one move, on our clock.</p>
+                <div class="stage__meta"><span>Gantry cranes</span><span>Heavy lift</span><span>Oversize</span></div>
+              </div>
+              <div class="stage__art" data-art="discharge"><svg viewBox="0 44 480 227" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="250.0" x2="480.0" y2="250.0"/>
+<line class="ln2" x1="0.0" y1="259.0" x2="480.0" y2="259.0"/>
+<path class="ln3" d="M0 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M34 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M68 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M102 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M136 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M170 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M204 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M238 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M272 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M306 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M340 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M374 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M408 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M442 263.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M476 263.0 q7 -3.5 14 0"/>
+<path class="ln" d="M300 250 H480 M300 250 V228 H480"/>
+<path class="hull" d="M20 250 L34 222 H286 L300 232 V250 Z"/>
+<rect class="ln2" x="60.0" y="209.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="60.0" y="197.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="83.5" y="209.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="83.5" y="197.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="107.0" y="209.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="107.0" y="197.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="130.5" y="209.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="130.5" y="197.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="154.0" y="209.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="154.0" y="197.0" width="22.0" height="11.0"/>
+<line class="ln" x1="150.0" y1="250.0" x2="150.0" y2="104.0"/>
+<line class="ln" x1="330.0" y1="250.0" x2="330.0" y2="104.0"/>
+<line class="ln" x1="150.0" y1="104.0" x2="430.0" y2="104.0"/>
+<line class="ln" x1="150.0" y1="104.0" x2="20.0" y2="104.0"/>
+<line class="ln3" x1="150.0" y1="250.0" x2="168.0" y2="104.0"/>
+<line class="ln3" x1="330.0" y1="250.0" x2="312.0" y2="104.0"/>
+<line class="ln" x1="240.0" y1="104.0" x2="240.0" y2="52.0"/>
+<path class="ln2" d="M240 52 L20 104 M240 52 L430 104"/>
+<rect class="ln" x="84.0" y="96.0" width="30.0" height="10.0"/>
+<line class="hot" x1="92.0" y1="106.0" x2="92.0" y2="186.0"/>
+<line class="hot" x1="108.0" y1="106.0" x2="108.0" y2="186.0"/>
+<rect class="hot" x="84.0" y="186.0" width="32.0" height="8.0"/>
+<rect class="hot" x="80.0" y="194.0" width="40.0" height="18.0"/>
+<rect class="ln2" x="352.0" y="206.0" width="26.0" height="22.0"/>
+<rect class="ln2" x="384.0" y="206.0" width="26.0" height="22.0"/>
+<rect class="ln2" x="368.0" y="182.0" width="26.0" height="22.0"/>
+</svg></div>
+            </div>
+          </article>
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 03</p>
+                <h3>Yard</h3>
+                <p>Bonded storage, cold chain, and the propellant farm are already on site.</p>
+                <div class="stage__meta"><span>Bonded</span><span>Cold chain</span><span>Propellant</span></div>
+              </div>
+              <div class="stage__art" data-art="yard"><svg viewBox="0 104 480 172" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="258.0" x2="480.0" y2="258.0"/>
+<line class="ln3" x1="0.0" y1="268.0" x2="480.0" y2="268.0"/>
+<rect class="ln2" x="18.0" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="18.0" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="18.0" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="18.0" y="208.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="41.5" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="41.5" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="41.5" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="41.5" y="208.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="65.0" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="65.0" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="65.0" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="65.0" y="208.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="88.5" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="88.5" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="88.5" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="88.5" y="208.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="140.0" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="140.0" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="140.0" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="163.5" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="163.5" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="163.5" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="187.0" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="187.0" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="187.0" y="220.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="210.5" y="245.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="210.5" y="233.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="210.5" y="220.5" width="22.0" height="11.0"/>
+<line class="ln" x1="14.0" y1="258.0" x2="14.0" y2="150.0"/>
+<line class="ln" x1="126.0" y1="258.0" x2="126.0" y2="150.0"/>
+<line class="ln" x1="14.0" y1="150.0" x2="126.0" y2="150.0"/>
+<line class="ln3" x1="20.0" y1="150.0" x2="20.0" y2="138.0"/>
+<line class="ln3" x1="120.0" y1="150.0" x2="120.0" y2="138.0"/>
+<line class="ln3" x1="20.0" y1="138.0" x2="120.0" y2="138.0"/>
+<rect class="ln" x="56.0" y="141.0" width="28.0" height="11.0"/>
+<line class="hot" x1="64.0" y1="152.0" x2="64.0" y2="196.0"/>
+<line class="hot" x1="76.0" y1="152.0" x2="76.0" y2="196.0"/>
+<rect class="hot" x="56.0" y="196.0" width="32.0" height="12.0"/>
+<rect class="ln" x="272.0" y="208.0" width="48.0" height="50.0"/>
+<path class="ln" d="M272 208 q24 -22 48 0"/>
+<line class="ln3" x1="272.0" y1="226.0" x2="320.0" y2="226.0"/>
+<line class="ln3" x1="272.0" y1="242.0" x2="320.0" y2="242.0"/>
+<rect class="ln" x="332.0" y="208.0" width="48.0" height="50.0"/>
+<path class="ln" d="M332 208 q24 -22 48 0"/>
+<line class="ln3" x1="332.0" y1="226.0" x2="380.0" y2="226.0"/>
+<line class="ln3" x1="332.0" y1="242.0" x2="380.0" y2="242.0"/>
+<rect class="ln" x="392.0" y="208.0" width="48.0" height="50.0"/>
+<path class="ln" d="M392 208 q24 -22 48 0"/>
+<line class="ln3" x1="392.0" y1="226.0" x2="440.0" y2="226.0"/>
+<line class="ln3" x1="392.0" y1="242.0" x2="440.0" y2="242.0"/>
+<line class="ln3" x1="272.0" y1="192.0" x2="440.0" y2="192.0"/>
+<line class="ln3" x1="272.0" y1="186.0" x2="440.0" y2="186.0"/>
+<line class="ln3" x1="296.0" y1="192.0" x2="296.0" y2="208.0"/>
+<line class="ln3" x1="356.0" y1="192.0" x2="356.0" y2="208.0"/>
+<line class="ln3" x1="416.0" y1="192.0" x2="416.0" y2="208.0"/>
+<line class="ln3" x1="258.0" y1="258.0" x2="258.0" y2="120.0"/>
+<line class="ln3" x1="252.0" y1="120.0" x2="264.0" y2="120.0"/>
+<line class="ln3" x1="258.0" y1="120.0" x2="258.0" y2="112.0"/>
+</svg></div>
+            </div>
+          </article>
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 04</p>
+                <h3>Haul</h3>
+                <p>Our trucks and rail carry it to the pad. Same company, same schedule.</p>
+                <div class="stage__meta"><span>Road</span><span>Rail</span><span>Transporters</span></div>
+              </div>
+              <div class="stage__art" data-art="haul"><svg viewBox="0 172 480 108" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="262.0" x2="480.0" y2="262.0"/>
+<path class="ln3" d="M4 272 h22"/>
+<path class="ln3" d="M48 272 h22"/>
+<path class="ln3" d="M92 272 h22"/>
+<path class="ln3" d="M136 272 h22"/>
+<path class="ln3" d="M180 272 h22"/>
+<path class="ln3" d="M224 272 h22"/>
+<path class="ln3" d="M268 272 h22"/>
+<path class="ln3" d="M312 272 h22"/>
+<path class="ln3" d="M356 272 h22"/>
+<path class="ln3" d="M400 272 h22"/>
+<path class="ln3" d="M444 272 h22"/>
+<rect class="ln" x="30.0" y="214.0" width="44.0" height="30.0"/>
+<rect class="ln3" x="38.0" y="220.0" width="26.0" height="12.0"/>
+<line class="ln3" x1="74.0" y1="244.0" x2="74.0" y2="232.0"/>
+<rect class="ln" x="74.0" y="236.0" width="368.0" height="8.0"/>
+<circle class="ln2" cx="88.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="88.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="114.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="114.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="140.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="140.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="166.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="166.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="192.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="192.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="218.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="218.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="244.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="244.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="270.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="270.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="296.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="296.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="322.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="322.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="348.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="348.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="374.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="374.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="400.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="400.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="426.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="426.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="34.0" cy="250.0" r="8.0"/>
+<circle class="ln3" cx="34.0" cy="250.0" r="2.8"/>
+<circle class="ln2" cx="60.0" cy="250.0" r="8.0"/>
+<circle class="ln3" cx="60.0" cy="250.0" r="2.8"/>
+<path class="hot" d="M118 236 V198 H372 C400 198 420 210 432 217 C420 224 400 236 372 236 Z"/>
+<line class="ln3" x1="178.0" y1="198.0" x2="178.0" y2="236.0"/>
+<line class="ln3" x1="250.0" y1="198.0" x2="250.0" y2="236.0"/>
+<line class="ln3" x1="322.0" y1="198.0" x2="322.0" y2="236.0"/>
+<line class="ln3" x1="372.0" y1="198.0" x2="372.0" y2="236.0"/>
+<line class="ln3" x1="118.0" y1="184.0" x2="432.0" y2="184.0"/>
+<path class="ln3" d="M118 179 v10 M432 179 v10"/>
+</svg></div>
+            </div>
+          </article>
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 05</p>
+                <h3>Integrate</h3>
+                <p>Processed, mated, and fueled. The vehicle goes vertical.</p>
+                <div class="stage__meta"><span>Cleanroom</span><span>Mate</span><span>Fuel</span></div>
+              </div>
+              <div class="stage__art" data-art="integrate"><svg viewBox="0 2 480 282" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="262.0" x2="480.0" y2="262.0"/>
+<path class="ln3" d="M186 262 h108 l-14 16 h-80 z"/>
+<line class="ln" x1="104.0" y1="262.0" x2="104.0" y2="44.0"/>
+<line class="ln" x1="162.0" y1="262.0" x2="162.0" y2="44.0"/>
+<line class="ln" x1="104.0" y1="44.0" x2="162.0" y2="44.0"/>
+<line class="ln3" x1="104.0" y1="44.0" x2="162.0" y2="72.0"/>
+<line class="ln3" x1="162.0" y1="44.0" x2="104.0" y2="72.0"/>
+<line class="ln3" x1="104.0" y1="72.0" x2="162.0" y2="72.0"/>
+<line class="ln3" x1="104.0" y1="72.0" x2="162.0" y2="100.0"/>
+<line class="ln3" x1="162.0" y1="72.0" x2="104.0" y2="100.0"/>
+<line class="ln3" x1="104.0" y1="100.0" x2="162.0" y2="100.0"/>
+<line class="ln3" x1="104.0" y1="100.0" x2="162.0" y2="128.0"/>
+<line class="ln3" x1="162.0" y1="100.0" x2="104.0" y2="128.0"/>
+<line class="ln3" x1="104.0" y1="128.0" x2="162.0" y2="128.0"/>
+<line class="ln3" x1="104.0" y1="128.0" x2="162.0" y2="156.0"/>
+<line class="ln3" x1="162.0" y1="128.0" x2="104.0" y2="156.0"/>
+<line class="ln3" x1="104.0" y1="156.0" x2="162.0" y2="156.0"/>
+<line class="ln3" x1="104.0" y1="156.0" x2="162.0" y2="184.0"/>
+<line class="ln3" x1="162.0" y1="156.0" x2="104.0" y2="184.0"/>
+<line class="ln3" x1="104.0" y1="184.0" x2="162.0" y2="184.0"/>
+<line class="ln3" x1="104.0" y1="184.0" x2="162.0" y2="212.0"/>
+<line class="ln3" x1="162.0" y1="184.0" x2="104.0" y2="212.0"/>
+<line class="ln3" x1="104.0" y1="212.0" x2="162.0" y2="212.0"/>
+<line class="ln3" x1="104.0" y1="212.0" x2="162.0" y2="240.0"/>
+<line class="ln3" x1="162.0" y1="212.0" x2="104.0" y2="240.0"/>
+<line class="ln3" x1="104.0" y1="240.0" x2="162.0" y2="240.0"/>
+<line class="ln3" x1="104.0" y1="240.0" x2="162.0" y2="262.0"/>
+<line class="ln3" x1="162.0" y1="240.0" x2="104.0" y2="262.0"/>
+<line class="ln3" x1="104.0" y1="262.0" x2="162.0" y2="262.0"/>
+<path class="ln" d="M162 216 h58"/>
+<path class="ln" d="M162 152 h58"/>
+<path class="hot" d="M232 262 v-176 a34 34 0 0 1 34 -34 a34 34 0 0 1 34 34 v176 z"/>
+<line class="ln3" x1="232.0" y1="206.0" x2="300.0" y2="206.0"/>
+<line class="ln3" x1="232.0" y1="150.0" x2="300.0" y2="150.0"/>
+<line class="ln2" x1="104.0" y1="44.0" x2="266.0" y2="36.0"/>
+<circle class="ln" cx="266.0" cy="36.0" r="3.0"/>
+<line class="ln2" x1="266.0" y1="36.0" x2="266.0" y2="26.0"/>
+<path class="ln" d="M250 26 h32 l-16 -18 z"/>
+<rect class="ln2" x="352.0" y="196.0" width="86.0" height="66.0"/>
+<line class="ln3" x1="352.0" y1="214.0" x2="438.0" y2="214.0"/>
+<line class="ln3" x1="352.0" y1="238.0" x2="438.0" y2="238.0"/>
+<line class="ln3" x1="380.0" y1="196.0" x2="380.0" y2="262.0"/>
+</svg></div>
+            </div>
+          </article>
+
+          <article class="stage">
+            <div class="stage__inner">
+              <div>
+                <p class="stage__num">Step 06</p>
+                <h3>Orbit</h3>
+                <p>It leaves. The chain that started at a foreign quay ends in space.</p>
+                <div class="stage__meta"><span>Range</span><span>Ascent</span><span>Deploy</span></div>
+              </div>
+              <div class="stage__art" data-art="orbit"><svg viewBox="0 0 480 300" class="art" aria-hidden="true" focusable="false">
+<path class="limb" d="M-40 300 A 330 330 0 0 1 520 300"/>
+<path class="ln3" d="M-40 312 A 342 342 0 0 1 520 312"/>
+<path class="trace" d="M96 226 C 150 150 250 120 434 96"/>
+<path class="hot" d="M416 88 l24 8 l-22 12 z"/>
+<path class="orbitline" d="M300 60 a 132 46 -14 1 0 .1 0"/>
+<circle class="hot" cx="392.0" cy="44.0" r="4.0"/>
+<line class="ln3" x1="384.0" y1="44.0" x2="376.0" y2="40.0"/>
+<line class="ln3" x1="400.0" y1="44.0" x2="408.0" y2="40.0"/>
+<circle class="star" cx="157.6" cy="34.7" r="1.2"/>
+<circle class="star" cx="39.9" cy="107.8" r="0.9"/>
+<circle class="star" cx="33.1" cy="102.4" r="0.5"/>
+<circle class="star" cx="208.9" cy="19.3" r="0.6"/>
+<circle class="star" cx="204.7" cy="163.1" r="0.6"/>
+<circle class="star" cx="110.5" cy="125.2" r="1.4"/>
+<circle class="star" cx="276.1" cy="81.4" r="1.5"/>
+<circle class="star" cx="27.8" cy="169.1" r="0.8"/>
+<circle class="star" cx="73.5" cy="28.4" r="0.8"/>
+<circle class="star" cx="387.9" cy="40.3" r="1.1"/>
+<circle class="star" cx="305.0" cy="76.8" r="1.0"/>
+<circle class="star" cx="35.4" cy="17.3" r="0.7"/>
+<circle class="star" cx="324.4" cy="87.2" r="0.8"/>
+<circle class="star" cx="280.0" cy="92.1" r="0.8"/>
+<circle class="star" cx="377.8" cy="138.8" r="0.7"/>
+<circle class="star" cx="274.8" cy="105.8" r="1.4"/>
+<circle class="star" cx="347.4" cy="60.7" r="1.5"/>
+<circle class="star" cx="61.3" cy="85.4" r="1.3"/>
+<circle class="star" cx="77.1" cy="98.9" r="0.5"/>
+<circle class="star" cx="318.7" cy="151.3" r="1.1"/>
+<circle class="star" cx="415.7" cy="65.6" r="1.2"/>
+<circle class="star" cx="284.2" cy="116.2" r="1.0"/>
+<circle class="star" cx="399.1" cy="185.5" r="1.0"/>
+<circle class="star" cx="316.8" cy="17.5" r="1.2"/>
+<circle class="star" cx="308.9" cy="194.7" r="1.3"/>
+<circle class="star" cx="139.2" cy="79.3" r="1.2"/>
+<circle class="star" cx="16.6" cy="93.7" r="0.7"/>
+<circle class="star" cx="60.8" cy="17.2" r="1.3"/>
+<circle class="star" cx="66.5" cy="53.0" r="0.9"/>
+<circle class="star" cx="413.8" cy="21.3" r="0.9"/>
+<circle class="star" cx="263.1" cy="173.8" r="1.3"/>
+<circle class="star" cx="410.3" cy="58.9" r="0.9"/>
+<circle class="star" cx="173.9" cy="174.0" r="1.5"/>
+<circle class="star" cx="76.6" cy="39.5" r="0.7"/>
+<circle class="star" cx="115.2" cy="98.1" r="1.1"/>
+<circle class="star" cx="129.0" cy="6.8" r="0.9"/>
+<circle class="star" cx="178.8" cy="113.6" r="1.5"/>
+<circle class="star" cx="329.2" cy="103.9" r="1.1"/>
+<circle class="star" cx="322.5" cy="16.3" r="1.4"/>
+<circle class="star" cx="371.0" cy="172.2" r="1.3"/>
+<circle class="star" cx="189.6" cy="81.8" r="0.6"/>
+<circle class="star" cx="302.8" cy="17.8" r="0.6"/>
+<circle class="star" cx="103.7" cy="36.8" r="0.8"/>
+<circle class="star" cx="30.6" cy="6.0" r="0.7"/>
+<circle class="star" cx="53.5" cy="75.1" r="0.5"/>
+<circle class="star" cx="415.2" cy="122.7" r="0.6"/>
+<line class="ln3" x1="96.0" y1="226.0" x2="96.0" y2="244.0"/>
+<path class="ln3" d="M88 244 h16"/>
+</svg></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="journey__hud">
+        <div class="hud__bar"><i id="hudfill"></i></div>
+        <div class="hud__ticks" id="hudticks" role="group" aria-label="Jump to a step">
+          <button type="button" data-i="0"><b>01</b>Berth</button>
+          <button type="button" data-i="1"><b>02</b>Discharge</button>
+          <button type="button" data-i="2"><b>03</b>Yard</button>
+          <button type="button" data-i="3"><b>04</b>Haul</button>
+          <button type="button" data-i="4"><b>05</b>Integrate</button>
+          <button type="button" data-i="5"><b>06</b>Orbit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TERMINALS ============================ -->
+<section class="band" id="terminals">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">02</span> Terminals</p>
+    <h2 class="disp rv" style="margin-top:clamp(1.1rem,2.4vw,1.7rem)">Three ports.<br>Built for one cargo.</h2>
+    <div class="terms rv">
+      <div class="term">
+        <p class="term__k">Atlantic</p>
+        <h3>Space Coast</h3>
+        <p class="term__sub">Cape Canaveral and Kennedy Space Center, Florida</p>
+        <p>Deepwater berths beside the busiest launch corridor on Earth. Off the ship and onto the range without leaving our gate.</p>
+        <dl><dt>Water</dt><dd>Port Canaveral</dd><dt>Reach</dt><dd>Atlantic and Suez</dd><dt>Position</dt><dd>28.5&#176; N, 80.6&#176; W</dd></dl>
+      </div>
+      <div class="term">
+        <p class="term__k">Gulf</p>
+        <h3>Starbase Texas</h3>
+        <p class="term__sub">Boca Chica, Cameron County, Texas</p>
+        <p>Ship channel frontage and contiguous industrial acreage next to the heaviest lift vehicle ever flown.</p>
+        <dl><dt>Water</dt><dd>Brownsville channel</dd><dt>Reach</dt><dd>Gulf and Panama</dd><dt>Position</dt><dd>26.0&#176; N, 97.2&#176; W</dd></dl>
+      </div>
+      <div class="term">
+        <p class="term__k">Gulf</p>
+        <h3>Starbase Louisiana</h3>
+        <p class="term__sub">Pecan Island, Vermilion Parish, Louisiana</p>
+        <p>Barge and offshore access through the American energy coast. Propellant, steel, and fabrication already at the door.</p>
+        <dl><dt>Water</dt><dd>Vermilion Bay, GIWW</dd><dt>Reach</dt><dd>Gulf and Panama</dd><dt>Position</dt><dd>29.6&#176; N, 92.5&#176; W</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NETWORK ============================ -->
+<section class="band band--tight" id="network">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">03</span> Network</p>
+    <div class="net__head rv">
+      <h2 class="disp">Every port on Earth<br>feeds three of ours.</h2>
+      <div class="net__legend">
+        <span><i></i> Starports terminal</span>
+        <span><i class="p2"></i> Origin port and chokepoint</span>
+        <span><i class="p3"></i> To orbit</span>
+      </div>
+    </div>
+
+    <div class="net__stage">
+      <div class="chart rv" data-art="chart">
+        <span class="chart__corner">Equirectangular &#183; WGS 84</span>
+<svg viewBox="0 0 1000 381" role="img" aria-label="World shipping chart: ocean lanes from major container ports converging on three United States starport terminals on the Gulf and Atlantic coasts, then onward to orbit">
+<title>Starports global shipping network</title>
+<g aria-hidden="true">
+<line class="grat grat--major" x1="0.0" y1="0" x2="0.0" y2="380.6"/>
+<line class="grat" x1="83.3" y1="0" x2="83.3" y2="380.6"/>
+<line class="grat" x1="166.7" y1="0" x2="166.7" y2="380.6"/>
+<line class="grat" x1="250.0" y1="0" x2="250.0" y2="380.6"/>
+<line class="grat" x1="333.3" y1="0" x2="333.3" y2="380.6"/>
+<line class="grat" x1="416.7" y1="0" x2="416.7" y2="380.6"/>
+<line class="grat grat--major" x1="500.0" y1="0" x2="500.0" y2="380.6"/>
+<line class="grat" x1="583.3" y1="0" x2="583.3" y2="380.6"/>
+<line class="grat" x1="666.7" y1="0" x2="666.7" y2="380.6"/>
+<line class="grat" x1="750.0" y1="0" x2="750.0" y2="380.6"/>
+<line class="grat" x1="833.3" y1="0" x2="833.3" y2="380.6"/>
+<line class="grat" x1="916.7" y1="0" x2="916.7" y2="380.6"/>
+<line class="grat grat--major" x1="1000.0" y1="0" x2="1000.0" y2="380.6"/>
+<line class="grat" x1="0" y1="16.7" x2="1000" y2="16.7"/>
+<line class="grat grat--major" x1="0" y1="58.3" x2="1000" y2="58.3"/>
+<line class="grat" x1="0" y1="100.0" x2="1000" y2="100.0"/>
+<line class="grat" x1="0" y1="141.7" x2="1000" y2="141.7"/>
+<line class="grat" x1="0" y1="183.3" x2="1000" y2="183.3"/>
+<line class="grat grat--major" x1="0" y1="225.0" x2="1000" y2="225.0"/>
+<line class="grat" x1="0" y1="266.7" x2="1000" y2="266.7"/>
+<line class="grat grat--major" x1="0" y1="308.3" x2="1000" y2="308.3"/>
+<line class="grat" x1="0" y1="350.0" x2="1000" y2="350.0"/>
+</g>
+<g aria-hidden="true">
+<path class="land" d="M33.3 41.7 L38.9 58.3 L50.0 63.9 L61.1 69.4 L77.8 61.1 L97.2 58.3 L125.0 66.7 L136.1 77.8 L152.8 88.9 L155.6 105.6 L161.1 122.2 L172.2 130.6 L183.3 138.9 L188.9 141.7 L208.3 163.9 L227.8 180.6 L244.4 183.3 L258.3 188.9 L269.4 200.0 L280.6 200.0 L269.4 183.3 L255.6 166.7 L247.2 172.2 L238.9 175.0 L230.6 163.9 L230.6 152.8 L241.7 144.4 L255.6 141.7 L266.7 141.7 L275.0 155.6 L277.8 150.0 L275.0 138.9 L288.9 127.8 L291.7 119.4 L302.8 111.1 L313.9 100.0 L319.4 100.0 L333.3 94.4 L347.2 80.6 L322.2 63.9 L322.2 58.3 L305.6 41.7 L277.8 30.6 L236.1 30.6 L194.4 36.1 L152.8 30.6 L111.1 30.6 L66.7 27.8 L38.9 36.1 Z"/>
+<path class="land" d="M375.0 58.3 L355.6 41.7 L347.2 30.6 L333.3 13.9 L311.1 5.6 L338.9 2.8 L408.3 2.8 L438.9 8.3 L444.4 16.7 L425.0 30.6 L394.4 41.7 Z"/>
+<path class="land" d="M275.0 225.0 L280.6 202.8 L291.7 194.4 L302.8 191.7 L327.8 197.2 L355.6 211.1 L366.7 225.0 L377.8 230.6 L394.4 238.9 L402.8 247.2 L391.7 269.4 L388.9 283.3 L366.7 294.4 L352.8 319.4 L338.9 330.6 L327.8 336.1 L319.4 350.0 L311.1 363.9 L311.1 377.8 L291.7 369.4 L297.2 350.0 L297.2 327.8 L302.8 308.3 L305.6 288.9 L291.7 266.7 L280.6 247.2 L275.0 236.1 Z"/>
+<path class="land" d="M452.8 183.3 L472.2 141.7 L483.3 125.0 L505.6 122.2 L530.6 122.2 L555.6 136.1 L569.4 136.1 L591.7 138.9 L597.2 147.2 L605.6 163.9 L619.4 191.7 L641.7 191.7 L633.3 211.1 L613.9 230.6 L611.1 252.8 L597.2 280.6 L588.9 297.2 L577.8 316.7 L555.6 322.2 L547.2 305.6 L533.3 275.0 L536.1 247.2 L525.0 225.0 L508.3 208.3 L488.9 211.1 L463.9 200.0 Z"/>
+<path class="land" d="M475.0 119.4 L475.0 105.6 L494.4 105.6 L500.0 88.9 L511.1 80.6 L522.2 75.0 L530.6 63.9 L513.9 58.3 L530.6 47.2 L541.7 36.1 L569.4 27.8 L597.2 36.1 L625.0 36.1 L666.7 30.6 L708.3 22.2 L750.0 13.9 L791.7 11.1 L819.4 19.4 L861.1 22.2 L888.9 25.0 L944.4 30.6 L972.2 33.3 L1000.0 41.7 L994.4 47.2 L972.2 58.3 L952.8 63.9 L944.4 80.6 L933.3 83.3 L897.2 75.0 L888.9 97.2 L866.7 105.6 L850.0 113.9 L858.3 127.8 L838.9 138.9 L833.3 158.3 L805.6 166.7 L791.7 197.2 L777.8 188.9 L772.2 202.8 L786.1 222.2 L777.8 208.3 L769.4 180.6 L750.0 163.9 L741.7 166.7 L722.2 183.3 L722.2 202.8 L711.1 197.2 L702.8 175.0 L688.9 158.3 L666.7 155.6 L655.6 152.8 L650.0 177.8 L625.0 188.9 L608.3 166.7 L597.2 144.4 L594.4 138.9 L600.0 125.0 L583.3 125.0 L572.2 122.2 L563.9 119.4 L555.6 113.9 L544.4 111.1 L536.1 119.4 L533.3 102.8 L522.2 102.8 L511.1 105.6 L500.0 116.7 L494.4 122.2 L483.3 125.0 Z"/>
+<path class="land" d="M816.7 286.1 L816.7 319.4 L827.8 322.2 L858.3 313.9 L883.3 322.2 L891.7 330.6 L905.6 333.3 L916.7 327.8 L925.0 302.8 L925.0 294.4 L905.6 277.8 L894.4 255.6 L877.8 258.3 L861.1 258.3 L850.0 263.9 L838.9 272.2 Z"/>
+<path class="land" d="M980.6 338.9 L983.3 327.8 L994.4 330.6 L991.7 336.1 L983.3 338.9 L975.0 347.2 L963.9 352.8 L961.1 350.0 L972.2 344.4 Z"/>
+<path class="land" d="M802.8 219.4 L825.0 213.9 L830.6 227.8 L822.2 236.1 L805.6 233.3 Z"/>
+<path class="land" d="M763.9 211.1 L775.0 216.7 L794.4 241.7 L783.3 241.7 Z"/>
+<path class="land" d="M863.9 227.8 L891.7 233.3 L908.3 247.2 L897.2 250.0 L872.2 247.2 Z"/>
+<path class="land" d="M861.1 136.1 L877.8 130.6 L891.7 111.1 L902.8 102.8 L891.7 113.9 L886.1 127.8 L866.7 130.6 Z"/>
+<path class="land" d="M486.1 86.1 L491.7 75.0 L491.7 63.9 L486.1 66.7 L483.3 75.0 Z"/>
+<path class="land" d="M622.2 258.3 L638.9 266.7 L630.6 294.4 L622.2 280.6 Z"/>
+<path class="land" d="M438.9 47.2 L450.0 41.7 L461.1 44.4 L447.2 50.0 Z"/>
+<path class="land" d="M180.6 136.1 L183.3 141.7 L194.4 158.3 L197.2 161.1 L188.9 150.0 L183.3 138.9 Z"/>
+<path class="land" d="M266.7 163.9 L286.1 169.4 L294.4 169.4 L277.8 161.1 Z"/>
+</g>
+<g aria-hidden="true">
+<path class="lane" d="M837.5 138.3 Q558.3 239.2 279.2 200.0"/>
+<path class="lane" d="M858.3 127.5 Q568.8 219.8 279.2 200.0"/>
+<path class="lane" d="M887.8 126.7 Q583.5 209.3 279.2 200.0"/>
+<path class="lane" d="M171.7 131.4 Q225.4 179.7 279.2 200.0"/>
+<path class="lane" d="M279.2 200.0 Q264.5 191.6 249.7 147.1"/>
+<path class="lane" d="M788.3 221.2 Q689.0 214.8 589.7 140.3"/>
+<path class="lane" d="M653.1 155.6 Q621.4 157.9 589.7 140.3"/>
+<path class="lane" d="M589.7 140.3 Q419.7 109.7 249.7 147.1"/>
+<path class="lane" d="M512.5 80.8 Q381.1 74.0 249.7 147.1"/>
+<path class="lane" d="M527.8 76.4 Q388.8 65.7 249.7 147.1"/>
+<path class="lane" d="M371.4 291.4 Q310.6 263.2 249.7 147.1"/>
+<path class="lane" d="M586.1 308.1 Q417.9 285.6 249.7 147.1"/>
+</g>
+<g aria-hidden="true">
+<path class="orbit" d="M249.7 147.1 Q291.7 80.0 301.7 -10.0"/>
+<path class="orbit" d="M249.7 147.1 Q327.7 66.0 377.7 -10.0"/>
+<path class="orbit" d="M249.7 147.1 Q265.7 92.0 241.7 -10.0"/>
+<text class="orbit-lbl" x="391.7" y="22" text-anchor="start">&#8593;&#8202;&#8202;To orbit</text>
+</g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="837.5" cy="138.3" r="2.1"/><text class="plbl" x="830.5" y="146.3" text-anchor="end">Shanghai</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="858.3" cy="127.5" r="2.1"/><text class="plbl" x="851.3" y="120.5" text-anchor="end">Busan</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="887.8" cy="126.7" r="2.1"/><text class="plbl" x="895.8" y="121.7" text-anchor="start">Yokohama</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="788.3" cy="221.2" r="2.1"/><text class="plbl" x="780.3" y="232.2" text-anchor="end">Singapore</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="653.1" cy="155.6" r="2.1"/><text class="plbl" x="645.1" y="149.6" text-anchor="end">Jebel Ali</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="512.5" cy="80.8" r="2.1"/><text class="plbl" x="520.5" y="73.8" text-anchor="start">Rotterdam</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="527.8" cy="76.4" r="2.1"/><text class="plbl" x="536.8" y="85.4" text-anchor="start">Hamburg</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="371.4" cy="291.4" r="2.1"/><text class="plbl" x="380.4" y="298.4" text-anchor="start">Santos</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="586.1" cy="308.1" r="2.1"/><text class="plbl" x="595.1" y="316.1" text-anchor="start">Durban</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="171.7" cy="131.4" r="2.1"/><text class="plbl" x="162.7" y="125.4" text-anchor="end">Los Angeles</text></g>
+<g class="port choke" aria-hidden="true"><circle class="pdot" cx="279.2" cy="200.0" r="2.6"/><text class="plbl" x="287.2" y="194.0" text-anchor="start">Panama</text></g>
+<g class="port choke" aria-hidden="true"><circle class="pdot" cx="589.7" cy="140.3" r="2.6"/><text class="plbl" x="596.7" y="133.3" text-anchor="start">Suez</text></g>
+<g aria-hidden="true"><rect class="callout" x="215.7" y="131.1" width="68.0" height="32.0"/><path class="callout-lead" d="M215.7 163.1 L292.0 226.0"/><path class="callout-lead" d="M283.7 163.1 L292.0 352.0"/></g>
+<g class="inset">
+<rect class="inset-bg" x="36.0" y="226.0" width="256.0" height="126.0"/>
+<clipPath id="ic"><rect x="36.0" y="226.0" width="256.0" height="126.0"/></clipPath>
+<g clip-path="url(#ic)">
+<path class="land land--inset" d="M52.4 323.8 L62.0 317.8 L64.4 295.0 L87.2 280.6 L105.2 272.2 L120.8 273.4 L136.4 278.2 L158.0 279.4 L174.8 265.0 L202.4 267.4 L222.8 268.6 L238.4 281.8 L246.8 310.6 L257.6 326.2 L268.4 319.0 L269.6 304.6 L263.6 286.6 L255.2 265.0 L255.2 241.0 L52.4 241.0 Z"/>
+<line class="grat" x1="30.8" y1="226.0" x2="30.8" y2="352.0"/>
+<line class="grat" x1="78.8" y1="226.0" x2="78.8" y2="352.0"/>
+<line class="grat" x1="126.8" y1="226.0" x2="126.8" y2="352.0"/>
+<line class="grat" x1="174.8" y1="226.0" x2="174.8" y2="352.0"/>
+<line class="grat" x1="222.8" y1="226.0" x2="222.8" y2="352.0"/>
+<line class="grat" x1="270.8" y1="226.0" x2="270.8" y2="352.0"/>
+<line class="grat" x1="36.0" y1="340.6" x2="292.0" y2="340.6"/>
+<line class="grat" x1="36.0" y1="304.6" x2="292.0" y2="304.6"/>
+<line class="grat" x1="36.0" y1="268.6" x2="292.0" y2="268.6"/>
+<line class="grat" x1="36.0" y1="232.6" x2="292.0" y2="232.6"/>
+</g>
+<rect class="inset-frame" x="36.0" y="226.0" width="256.0" height="126.0"/>
+<text class="inset-lbl" x="45.0" y="241.0">Gulf and Atlantic terminals &#183; enlarged</text>
+<g class="site" tabindex="0" role="button" data-name="SPACE COAST" data-kicker="Atlantic Terminal" data-place="Cape Canaveral and Kennedy Space Center, Florida" data-body="Deepwater berths beside the busiest launch corridor on Earth. Cargo comes off the ship and onto the range." data-meta="Water::Port Canaveral|Reach::Atlantic and Suez|Role::Primary terminal" aria-label="Space Coast, Cape Canaveral and Kennedy Space Center, Florida">
+<circle class="halo" cx="263.6" cy="286.6" r="17" fill="transparent"/>
+<circle class="pulse" cx="263.6" cy="286.6" r="5" fill="none"/>
+<circle class="sring" cx="263.6" cy="286.6" r="9"/>
+<circle class="sdot" cx="263.6" cy="286.6" r="3.4"/>
+<text class="slbl" x="252.6" y="276.6" text-anchor="end">SPACE COAST</text>
+</g>
+<g class="site" tabindex="0" role="button" data-name="STARBASE TEXAS" data-kicker="Gulf Terminal" data-place="Boca Chica, Cameron County, Texas" data-body="Ship channel frontage and contiguous industrial acreage next to the heaviest lift vehicle ever flown." data-meta="Water::Brownsville ship channel|Reach::Gulf and Panama|Role::Heavy lift" aria-label="Starbase Texas, Boca Chica, Cameron County, Texas">
+<circle class="halo" cx="65.0" cy="316.7" r="17" fill="transparent"/>
+<circle class="pulse" cx="65.0" cy="316.7" r="5" fill="none"/>
+<circle class="sring" cx="65.0" cy="316.7" r="9"/>
+<circle class="sdot" cx="65.0" cy="316.7" r="3.4"/>
+<text class="slbl" x="76.0" y="320.7" text-anchor="start">STARBASE TEXAS</text>
+</g>
+<g class="site" tabindex="0" role="button" data-name="STARBASE LOUISIANA" data-kicker="Gulf Terminal" data-place="Pecan Island, Vermilion Parish, Louisiana" data-body="Barge and offshore access through the heart of the American energy coast. Propellant, steel, and fabrication at the door." data-meta="Water::Vermilion Bay and GIWW|Reach::Gulf and Panama|Role::Energy and fabrication" aria-label="Starbase Louisiana, Pecan Island, Vermilion Parish, Louisiana">
+<circle class="halo" cx="120.4" cy="272.9" r="17" fill="transparent"/>
+<circle class="pulse" cx="120.4" cy="272.9" r="5" fill="none"/>
+<circle class="sring" cx="120.4" cy="272.9" r="9"/>
+<circle class="sdot" cx="120.4" cy="272.9" r="3.4"/>
+<text class="slbl" x="120.4" y="288.9" text-anchor="middle">STARBASE LOUISIANA</text>
+</g>
+</g>
+</svg>
+      </div>
+
+      <aside class="dossier rv" id="dossier" aria-live="polite">
+        <p class="dossier__k" id="dsk">Atlantic Terminal</p>
+        <h3 id="dsn">Space Coast</h3>
+        <p class="dossier__sub" id="dsp">Cape Canaveral and Kennedy Space Center, Florida</p>
+        <p class="dossier__body" id="dsb">Deepwater berths beside the busiest launch corridor on Earth. Cargo comes off the ship and onto the range.</p>
+        <dl id="dsm"></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ STAR FLEET ============================ -->
+<section class="band fleet" id="fleet">
+  <div class="wrap fleet__in">
+    <div class="rv">
+      <p class="eyebrow" style="margin-bottom:1.4rem"><span class="idx">04</span> The fleet</p>
+      <p class="fleet__wm">Star<br><em>Fleet</em></p>
+    </div>
+    <div class="rv">
+      <p class="lede">Star Fleet is the arm that brings the world to the starport. Ships, barges, tugs, and the crews who run them.</p>
+      <p class="small" style="margin-top:1.2rem">Ocean freight built for the cargo spaceflight actually moves: oversize structures, hazardous propellant, temperature controlled payloads, and hardware coming back the other way.</p>
+      <div class="consort__list">
+        <span>Ocean freight</span><span>Heavy lift</span><span>Barge and offshore</span><span>Tugs</span><span>Hazmat</span><span>Recovery and return</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ASSETS ============================ -->
+<section class="band" id="assets">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">05</span> What we own</p>
+    <h2 class="disp rv" style="margin-top:clamp(1.1rem,2.4vw,1.7rem)">We own the<br>whole chain.</h2>
+    <div class="assets rv">
+      <div class="asset"><span class="asset__n">01</span><h3>Vessels</h3><p>Star Fleet. Ships, barges, and tugs on our own schedule.</p></div>
+      <div class="asset"><span class="asset__n">02</span><h3>Cranes</h3><p>Ship to shore gantries and heavy lift built for oversize.</p></div>
+      <div class="asset"><span class="asset__n">03</span><h3>Docks</h3><p>Berths, bonded warehousing, cold chain, and cleanrooms.</p></div>
+      <div class="asset"><span class="asset__n">04</span><h3>Trucks</h3><p>Road, rail, and transporters from the yard to the pad.</p></div>
+      <div class="asset"><span class="asset__n">05</span><h3>Energy</h3><p>Propellant, power, and water. The gas station at the end of the road.</p></div>
+      <div class="asset"><span class="asset__n">06</span><h3>Land</h3><p>Acreage, entitlement, and the industrial development around it.</p></div>
+      <div class="asset"><span class="asset__n">07</span><h3>Risk</h3><p>Cargo, marine, terminal, and launch cover on the chain we run.</p></div>
+      <div class="asset"><span class="asset__n">08</span><h3>Operations</h3><p>One control room holding the berth, the road, and the window together.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SCALE ============================ -->
+<section class="band band--tight" id="scale">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">06</span> Scale</p>
+    <div class="figs rv">
+      <div class="fig"><b>44.66M</b><span>Containers through the busiest port on Earth in 2025</span></div>
+      <div class="fig"><b>315</b><span>Rockets launched worldwide in the same year</span></div>
+      <div class="fig"><b>16,000</b><span>Tonnes of mass in Earth orbit, all of history</span></div>
+    </div>
+    <p class="punch rv">Shipping already moves the planet. <em>We are building the ramp that takes it off the planet.</em></p>
+  </div>
+</section>
+
+<!-- ============================ CONSORTIUM ============================ -->
+<section class="band band--tight consort">
+  <div class="wrap consort__in">
+    <div class="rv">
+      <p class="eyebrow" style="margin-bottom:1.4rem"><span class="idx">07</span> Consortium</p>
+      <h2 class="disp" style="font-size:clamp(2rem,4.6vw,3.8rem)">Nobody builds<br>this alone.</h2>
+    </div>
+    <div class="rv">
+      <p class="small">Ports of this size get built when government and private capital sit at the same table. We put the table together, then we operate what comes out of it.</p>
+      <div class="consort__list">
+        <span>Parishes and counties</span><span>State authorities</span><span>Port districts</span><span>Federal agencies</span><span>Launch providers</span><span>Infrastructure capital</span><span>Reinsurance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="band" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">08</span> Contact</p>
+    <div class="cta__grid">
+      <div class="rv">
+        <h2 class="disp">Bring us<br>your cargo.</h2>
+        <p class="lede" style="margin-top:1.4rem">If you move something that ends up in space, or you own the water, the land, or the capital that gets it there, talk to us.</p>
+        <a class="cta__mail" href="mailto:contact@starports.ai">contact@starports.ai <span class="arw">&#8594;</span></a>
+      </div>
+      <div class="rv">
+        <ul class="routes">
+          <li><b>Shippers and launch providers</b><span>Berths &#183; slots</span></li>
+          <li><b>Ports, states, and parishes</b><span>Land &#183; jobs</span></li>
+          <li><b>Capital partners</b><span>Structure &#183; phasing</span></li>
+          <li><b>Energy and propellant</b><span>Supply &#183; storage</span></li>
+          <li><b>Insurance and reinsurance</b><span>Risk &#183; capacity</span></li>
+          <li><b>Careers</b><span>Marine &#183; terminal &#183; engineering</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <p class="foot__mark">Starports</p>
+        <p class="small" style="margin-top:1.1rem;max-width:32ch">Connecting man to the stars.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#journey">The chain</a></li>
+          <li><a href="#terminals">Terminals</a></li>
+          <li><a href="#fleet">Star Fleet</a></li>
+          <li><a href="#assets">What we own</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@starports.ai">contact@starports.ai</a></li>
+          <li><a href="#contact">Partnerships</a></li>
+          <li><a href="#contact">Capital</a></li>
+          <li><a href="#contact">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>&#169; 2026 Starports</span>
+      <span>starports.ai</span>
+      <span>Dock to orbit</span>
+    </div>
+    <p class="foot__note">Cited figures come from published third party sources: 2025 container throughput from the Maritime and Port Authority of Singapore, total catalogued mass in Earth orbit as of 1 January 2026 from the ESA Space Environment Report, and 2025 orbital launch counts from published launch records. Statements about terminals, corridors, and capacity are forward looking plans, not results or guarantees. Nothing here is an offer to sell or a solicitation to buy any security.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var mm = window.matchMedia ? window.matchMedia.bind(window) : function () { return { matches: false }; };
+  var reduce = mm('(prefers-reduced-motion: reduce)').matches;
+  var mqSmall = mm('(max-width: 900px)');
+
+  var nav    = document.getElementById('nav');
+  var rail   = document.getElementById('jrail');
+  var track  = document.getElementById('jtrack');
+  var fill   = document.getElementById('hudfill');
+  var ticks  = [].slice.call(document.querySelectorAll('#hudticks button'));
+  var sky    = document.getElementById('sky');
+  var STAGES = 6;
+  var stageEls = [].slice.call(document.querySelectorAll('.stage'));
+
+  /* ---------- one scroll loop ---------- */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.pageYOffset;
+      if (nav) nav.classList.toggle('stuck', y > 40);
+
+      if (sky) {
+        var span = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        sky.style.opacity = Math.min(Math.max((y / span - 0.06) / 0.34, 0), 1).toFixed(3);
+      }
+
+      if (rail && track) {
+        if (mqSmall.matches) {
+          track.style.transform = '';
+          if (fill) fill.style.width = '0%';
+          for (var k = 0; k < stageEls.length; k++) stageEls[k].style.opacity = '';
+        } else {
+          var pin = rail.firstElementChild;
+          var dist = rail.offsetHeight - pin.offsetHeight;
+          var p = dist > 0 ? Math.min(Math.max(-rail.getBoundingClientRect().top / dist, 0), 1) : 0;
+          track.style.transform = 'translate3d(' + (-p * (STAGES - 1) * (100 / STAGES)).toFixed(4) + '%,0,0)';
+          if (fill) fill.style.width = (p * 100).toFixed(2) + '%';
+          var f = p * (STAGES - 1);
+          var idx = Math.round(f);
+          for (var i = 0; i < ticks.length; i++) ticks[i].classList.toggle('on', i === idx);
+          for (var j = 0; j < stageEls.length; j++) {
+            var d = Math.min(Math.abs(j - f), 1);
+            stageEls[j].style.opacity = (1 - d * 0.7).toFixed(3);
+          }
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  ticks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = parseInt(b.getAttribute('data-i'), 10) || 0;
+      if (mqSmall.matches) {
+        var s = document.querySelectorAll('.stage')[i];
+        if (s) s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
+      var pin = rail.firstElementChild;
+      var dist = rail.offsetHeight - pin.offsetHeight;
+      var top = rail.getBoundingClientRect().top + window.pageYOffset + (i / (STAGES - 1)) * dist;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- reveal + counters ---------- */
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  if (!('IntersectionObserver' in window)) {
+    rvs.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    rvs.forEach(function (el) { io.observe(el); });
+  }
+
+  function count(el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var render = function (v) { el.textContent = Math.round(v).toLocaleString('en-US'); };
+    if (reduce || target === 0) { render(target); return; }
+    var dur = 1200, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      render(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) {
+    if (!('IntersectionObserver' in window)) { count(el); return; }
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { count(e.target); o.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    o.observe(el);
+  });
+
+  /* ---------- terminal dossier ---------- */
+  var sites = [].slice.call(document.querySelectorAll('.site'));
+  var dsk = document.getElementById('dsk'), dsn = document.getElementById('dsn'),
+      dsp = document.getElementById('dsp'), dsb = document.getElementById('dsb'),
+      dsm = document.getElementById('dsm');
+  function titleCase(s) {
+    return s.toLowerCase().replace(/(^|[\s\-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  function select(node) {
+    if (!node || !dsn) return;
+    sites.forEach(function (n) { n.classList.remove('on'); });
+    node.classList.add('on');
+    dsk.textContent = node.getAttribute('data-kicker');
+    dsn.textContent = titleCase(node.getAttribute('data-name'));
+    dsp.textContent = node.getAttribute('data-place');
+    dsb.textContent = node.getAttribute('data-body');
+    dsm.innerHTML = '';
+    (node.getAttribute('data-meta') || '').split('|').forEach(function (pair) {
+      var kv = pair.split('::');
+      if (kv.length < 2) return;
+      var dt = document.createElement('dt'); dt.textContent = kv[0];
+      var dd = document.createElement('dd'); dd.textContent = kv[1];
+      dsm.appendChild(dt); dsm.appendChild(dd);
+    });
+  }
+  sites.forEach(function (n) {
+    n.addEventListener('mouseenter', function () { select(n); });
+    n.addEventListener('focus', function () { select(n); });
+    n.addEventListener('click', function () { select(n); });
+    n.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n); }
+    });
+  });
+  if (sites.length) select(sites[0]);
+
+  /* ---------- starfield ---------- */
+  var ctx = (sky && sky.getContext) ? sky.getContext('2d') : null;
+  if (ctx) {
+    var stars = [], w = 0, h = 0, raf = null;
+    function build() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = sky.clientWidth; h = sky.clientHeight;
+      sky.width = Math.round(w * dpr); sky.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(80, Math.min(320, Math.round((w * h) / 5600)));
+      stars = [];
+      for (var i = 0; i < n; i++) {
+        var d = Math.random();
+        stars.push({ x: Math.random() * w, y: Math.random() * h, r: 0.35 + d * 1.0,
+                     a: 0.2 + d * 0.6, vx: 0.004 + d * 0.014,
+                     ph: Math.random() * 6.283, sp: 0.4 + Math.random() * 1.1,
+                     warm: Math.random() > 0.92 });
+      }
+    }
+    function frame(ts) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (!reduce) { s.x += s.vx; if (s.x > w + 2) s.x = -2; }
+        var tw = reduce ? 1 : 0.72 + 0.28 * Math.sin(ts / 900 * s.sp + s.ph);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+        ctx.fillStyle = (s.warm ? 'rgba(240,124,54,' : 'rgba(233,242,247,') + (s.a * tw).toFixed(3) + ')';
+        ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(frame);
+    }
+    build();
+    if (reduce) frame(0); else raf = requestAnimationFrame(frame);
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { build(); if (reduce) frame(0); }, 180);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (reduce) return;
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      else if (!raf) raf = requestAnimationFrame(frame);
+    });
+  }
+})();
+</script>
+</body>
+</html>
