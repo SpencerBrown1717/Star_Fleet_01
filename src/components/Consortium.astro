@@ -1,0 +1,58 @@
+---
+import SectionHead from './SectionHead.astro';
+import { consortium } from '../content/home';
+---
+
+<section class="section consortium" id="consortium" aria-labelledby="consortium-title">
+  <div class="frame consortium-grid">
+    <SectionHead index={consortium.index} eyebrow={consortium.eyebrow} title={consortium.title} id="consortium-title" />
+    <div class="consortium-copy" data-reveal>
+      <p>{consortium.body}</p>
+      <ul class="consortium-tags" aria-label="Who sits at the table">
+        {consortium.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .consortium {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .consortium-grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 1100px) {
+    .consortium-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: end;
+      gap: var(--gutter);
+    }
+  }
+
+  .consortium-copy p {
+    max-width: 48ch;
+    font-size: var(--t-lead);
+    color: rgb(232 230 225 / 0.85);
+  }
+
+  .consortium-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .consortium-tags li {
+    padding: 6px 14px;
+    font-size: var(--t-small);
+    color: rgb(232 230 225 / 0.85);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+  }
+</style>

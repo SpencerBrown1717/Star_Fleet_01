@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base title="Not found · Starports" noindex bare>
+  <section class="lost">
+    <div class="frame">
+      <p class="lost-eyebrow">404</p>
+      <h1 class="lost-title">This berth is empty.</h1>
+      <p class="lost-text">The page you asked for isn't here. The rest of the chain is.</p>
+      <div class="lost-cta"><Button href="/" size="lg">Back to Starports</Button></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: var(--nav-h);
+  }
+
+  .lost-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-amber);
+  }
+
+  .lost-title {
+    margin-top: 16px;
+    font-size: var(--t-display);
+  }
+
+  .lost-text {
+    margin-top: 20px;
+    font-size: var(--t-lead);
+    color: rgb(232 230 225 / 0.8);
+  }
+
+  .lost-cta {
+    margin-top: 32px;
+  }
+</style>

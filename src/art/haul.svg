@@ -1,0 +1,57 @@
+<svg viewBox="0 172 480 108" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="262.0" x2="480.0" y2="262.0"/>
+<path class="ln3" d="M4 272 h22"/>
+<path class="ln3" d="M48 272 h22"/>
+<path class="ln3" d="M92 272 h22"/>
+<path class="ln3" d="M136 272 h22"/>
+<path class="ln3" d="M180 272 h22"/>
+<path class="ln3" d="M224 272 h22"/>
+<path class="ln3" d="M268 272 h22"/>
+<path class="ln3" d="M312 272 h22"/>
+<path class="ln3" d="M356 272 h22"/>
+<path class="ln3" d="M400 272 h22"/>
+<path class="ln3" d="M444 272 h22"/>
+<rect class="ln" x="30.0" y="214.0" width="44.0" height="30.0"/>
+<rect class="ln3" x="38.0" y="220.0" width="26.0" height="12.0"/>
+<line class="ln3" x1="74.0" y1="244.0" x2="74.0" y2="232.0"/>
+<rect class="ln" x="74.0" y="236.0" width="368.0" height="8.0"/>
+<circle class="ln2" cx="88.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="88.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="114.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="114.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="140.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="140.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="166.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="166.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="192.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="192.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="218.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="218.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="244.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="244.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="270.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="270.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="296.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="296.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="322.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="322.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="348.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="348.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="374.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="374.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="400.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="400.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="426.0" cy="250.0" r="7.0"/>
+<circle class="ln3" cx="426.0" cy="250.0" r="2.4"/>
+<circle class="ln2" cx="34.0" cy="250.0" r="8.0"/>
+<circle class="ln3" cx="34.0" cy="250.0" r="2.8"/>
+<circle class="ln2" cx="60.0" cy="250.0" r="8.0"/>
+<circle class="ln3" cx="60.0" cy="250.0" r="2.8"/>
+<path class="hot" d="M118 236 V198 H372 C400 198 420 210 432 217 C420 224 400 236 372 236 Z"/>
+<line class="ln3" x1="178.0" y1="198.0" x2="178.0" y2="236.0"/>
+<line class="ln3" x1="250.0" y1="198.0" x2="250.0" y2="236.0"/>
+<line class="ln3" x1="322.0" y1="198.0" x2="322.0" y2="236.0"/>
+<line class="ln3" x1="372.0" y1="198.0" x2="372.0" y2="236.0"/>
+<line class="ln3" x1="118.0" y1="184.0" x2="432.0" y2="184.0"/>
+<path class="ln3" d="M118 179 v10 M432 179 v10"/>
+</svg>

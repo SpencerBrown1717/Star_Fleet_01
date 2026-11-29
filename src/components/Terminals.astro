@@ -1,0 +1,146 @@
+---
+/**
+ * 02 Terminals: three cards, each with a small locator of where it sits on the coast.
+ */
+import SectionHead from './SectionHead.astro';
+import { terminals } from '../content/home';
+
+// Locator: the Gulf and Atlantic box from the chart, 100 W to 78 W and 24 N to 32 N
+const box = { w: -100, e: -78, s: 24, n: 32 };
+const px = (lon: number) => ((lon - box.w) / (box.e - box.w)) * 220;
+const py = (lat: number) => ((box.n - lat) / (box.n - box.s)) * 80;
+---
+
+<section class="section terminals" id="terminals" aria-labelledby="terminals-title">
+  <div class="frame">
+    <SectionHead index={terminals.index} eyebrow={terminals.eyebrow} title={terminals.title} id="terminals-title" />
+
+    <ul class="terminal-grid">
+      {
+        terminals.items.map((t) => (
+          <li class="terminal" data-reveal>
+            <svg class="terminal-loc" viewBox="0 0 220 80" aria-hidden="true" focusable="false">
+              {terminals.items.map((o) => (
+                <circle cx={px(o.lon)} cy={py(o.lat)} r={o.id === t.id ? 4 : 2.4} class={o.id === t.id ? 'loc-on' : 'loc-off'} />
+              ))}
+              <circle cx={px(t.lon)} cy={py(t.lat)} r="11" class="loc-ring" />
+              <line x1="0" y1={py(t.lat)} x2="220" y2={py(t.lat)} class="loc-grat" />
+              <line x1={px(t.lon)} y1="0" x2={px(t.lon)} y2="80" class="loc-grat" />
+            </svg>
+            <p class="terminal-coast">{t.coast}</p>
+            <h3 class="terminal-name">{t.name}</h3>
+            <p class="terminal-place">{t.place}</p>
+            <p class="terminal-body">{t.body}</p>
+            <dl class="terminal-facts">
+              {t.facts.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .terminals {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .terminal-grid {
+    display: grid;
+    gap: var(--gutter);
+    margin: clamp(48px, 6vw, 80px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 1024px) {
+    .terminal-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .terminal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    /* Glass with a faint rainbow rim: the fill on the padding box, the edge on the border box */
+    background:
+      var(--glass) padding-box,
+      linear-gradient(#000, #000) padding-box,
+      linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)) border-box,
+      var(--iris-edge) border-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius-surface);
+  }
+
+  .terminal-loc {
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.02);
+    border: 1px solid var(--hairline);
+  }
+
+  .terminal-loc .loc-on { fill: var(--color-amber); }
+  .terminal-loc .loc-off { fill: rgb(232 230 225 / 0.35); }
+  .terminal-loc .loc-ring { fill: none; stroke: rgb(242 182 107 / 0.5); }
+  .terminal-loc .loc-grat { stroke: rgb(232 230 225 / 0.1); stroke-dasharray: 2 4; }
+
+  .terminal-coast {
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .terminal-name {
+    margin-top: 8px;
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  }
+
+  .terminal-place {
+    margin-top: 6px;
+    font-size: var(--t-small);
+    color: var(--color-pumice);
+  }
+
+  .terminal-body {
+    margin-top: 16px;
+    color: rgb(232 230 225 / 0.86);
+  }
+
+  .terminal-facts {
+    display: grid;
+    gap: 0;
+    margin: auto 0 0;
+    padding-top: 24px;
+  }
+
+  .terminal-facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+    border-top: 1px solid var(--hairline);
+    font-size: var(--t-small);
+  }
+
+  .terminal-facts dt {
+    color: var(--color-pumice);
+  }
+
+  .terminal-facts dd {
+    margin: 0;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-ash);
+  }
+</style>

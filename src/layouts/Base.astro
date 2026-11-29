@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist/index.css';
+import '@fontsource-variable/geist-mono/index.css';
+import serifLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Leave out the nav and footer, whose links point into the home page */
+  bare?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false, bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\.html$/, ''), site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Starports',
+  url: 'https://starports.ai/',
+  email: site.email,
+  slogan: 'Dock to orbit.',
+  description:
+    'Starports is a global shipping and infrastructure company. It owns and operates the ships, cranes, docks, trucks, propellant, and land that move cargo from any port on Earth to a launch pad, at the Space Coast in Florida, Starbase in Texas, and Starbase Louisiana at Pecan Island.',
+  foundingDate: '2026',
+  areaServed: 'Worldwide',
+  knowsAbout: [
+    'marine terminal operations',
+    'container shipping',
+    'heavy lift logistics',
+    'spaceport infrastructure',
+    'propellant supply',
+    'industrial land development',
+    'port authority partnerships',
+  ],
+  subOrganization: {
+    '@type': 'Organization',
+    name: 'Star Fleet',
+    description: 'The Starports vessel arm. Ships, barges, and tugs that bring the world to the starport.',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>
+      // Choose the animated layout before first paint, so nothing shifts when scripts load.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion-ok');
+      }
+    </script>
+
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {!bare && <Nav />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+  </body>
+</html>

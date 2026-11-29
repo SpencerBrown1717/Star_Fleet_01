@@ -1,0 +1,94 @@
+---
+import SectionHead from './SectionHead.astro';
+import Button from './Button.astro';
+import { contact } from '../content/home';
+import { site, mailTo } from '../config/site';
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="frame contact-grid">
+    <div>
+      <SectionHead index={contact.index} eyebrow={contact.eyebrow} title={contact.title} id="contact-title" intro={contact.body} />
+      <div class="contact-cta">
+        <Button href={mailTo()} size="lg" data-cta="contact">{site.email}</Button>
+      </div>
+    </div>
+    <ul class="routes" aria-label="Who to write about what">
+      {
+        contact.routes.map((route) => (
+          <li>
+            <a href={mailTo(route.title)}>
+              <span class="route-title">{route.title}</span>
+              <span class="route-detail">{route.detail}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    border-top: 1px solid var(--hairline);
+    padding-bottom: clamp(120px, 14vw, 200px);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 56px;
+  }
+
+  @media (min-width: 1100px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--gutter);
+    }
+  }
+
+  .contact-cta {
+    margin-top: 32px;
+  }
+
+  .contact-cta :global(.button) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .routes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .routes a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    min-height: 64px;
+    padding: 18px 0;
+    align-items: center;
+    color: var(--color-ash);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    transition: color 0.2s;
+  }
+
+  .route-title {
+    font-weight: 500;
+  }
+
+  .route-detail {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  .routes a:hover .route-title {
+    color: var(--amethyst-hot);
+  }
+</style>

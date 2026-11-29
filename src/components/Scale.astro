@@ -1,0 +1,96 @@
+---
+import { scale } from '../content/home';
+---
+
+<section class="section scale" id="scale" aria-labelledby="scale-title">
+  <div class="frame">
+    <p class="scale-eyebrow" data-reveal><span>{scale.index}</span> <span id="scale-title">{scale.eyebrow}</span></p>
+    <dl class="scale-grid">
+      {
+        scale.figures.map((f) => (
+          <div class="scale-fig" data-reveal>
+            <dt class="scale-label">{f.label}</dt>
+            <dd class="scale-value">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="scale-punch" data-reveal>
+      {scale.punch[0]}
+      <br />
+      <span>{scale.punch[1]}</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .scale {
+    position: relative;
+    border-top: 1px solid var(--hairline);
+    background: var(--opal-halo);
+    background-size: 100% 100%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+
+  .scale-eyebrow {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .scale-eyebrow span:first-child {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  .scale-grid {
+    display: grid;
+    gap: 40px var(--gutter);
+    margin: 48px 0 0;
+  }
+
+  @media (min-width: 900px) {
+    .scale-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .scale-fig {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .scale-value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2rem + 5vw, 7rem);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scale-label {
+    max-width: 28ch;
+    color: var(--color-pumice);
+  }
+
+  .scale-punch {
+    margin-top: clamp(64px, 8vw, 112px);
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--t-title);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .scale-punch span {
+    color: rgb(232 230 225 / 0.6);
+  }
+</style>

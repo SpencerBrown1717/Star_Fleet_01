@@ -1,0 +1,112 @@
+---
+import berth from '../art/berth.svg?raw';
+import { fleet } from '../content/home';
+---
+
+<section class="section fleet" id="fleet" aria-labelledby="fleet-title">
+  <div class="frame fleet-grid">
+    <div class="fleet-copy">
+      <p class="fleet-eyebrow" data-reveal><span>{fleet.index}</span> {fleet.eyebrow}</p>
+      <h2 class="fleet-mark" id="fleet-title" data-reveal>{fleet.wordmark[0]}<br /><em>{fleet.wordmark[1]}</em></h2>
+      <div class="fleet-rule" aria-hidden="true"></div>
+      {fleet.body.map((p, i) => <p class:list={['fleet-body', i === 0 && 'fleet-lead']} data-reveal>{p}</p>)}
+      <ul class="tags" aria-label="Star Fleet services">
+        {fleet.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+    <div class="fleet-art" aria-hidden="true" set:html={berth} />
+  </div>
+</section>
+
+<style>
+  .fleet {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--hairline);
+    background: radial-gradient(60% 70% at 85% 60%, rgb(111 82 255 / 0.1), transparent 70%);
+  }
+
+  .fleet-grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media (min-width: 1100px) {
+    .fleet-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--gutter);
+    }
+  }
+
+  .fleet-eyebrow {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .fleet-eyebrow span {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  .fleet-mark {
+    margin-top: 18px;
+    font-size: var(--t-display);
+    line-height: 0.92;
+  }
+
+  .fleet-mark em {
+    font-style: italic;
+  }
+
+  .fleet-rule {
+    width: min(320px, 70%);
+    height: 1px;
+    margin: 28px 0;
+    background: var(--opal-line);
+    box-shadow: var(--opal-glow);
+  }
+
+  .fleet-body {
+    max-width: 46ch;
+    color: rgb(232 230 225 / 0.8);
+  }
+
+  .fleet-body + .fleet-body {
+    margin-top: 16px;
+  }
+
+  .fleet-lead {
+    font-size: var(--t-lead);
+    color: var(--color-ash);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 6px 14px;
+    font-size: var(--t-small);
+    color: rgb(232 230 225 / 0.85);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+  }
+
+  .fleet-art :global(svg) {
+    display: block;
+    width: 112%;
+    max-width: none;
+    height: auto;
+  }
+</style>

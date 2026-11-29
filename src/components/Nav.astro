@@ -1,0 +1,191 @@
+---
+/**
+ * The top bar: the mark, five links into the page and one Contact button.
+ * Clear over the hero, glass once the page moves. On phones the links fold into a menu.
+ */
+import Logo from './Logo.astro';
+import { nav } from '../content/home';
+---
+
+<header class="site-nav" data-nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top" aria-label="Starports home">
+      <Logo size={28} />
+      <span>Starports</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <a class="button button--primary button--sm nav-cta" href={nav.cta.href}>{nav.cta.label}</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+      <span class="visually-hidden">Menu</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="nav-menu" id="nav-menu" data-nav-menu hidden>
+    <nav aria-label="Primary on small screens">
+      {nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="button button--primary nav-menu-cta" href={nav.cta.href}>{nav.cta.label}</a>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(0 0 0 / 0.72);
+    border-bottom: 1px solid var(--hairline);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .site-nav::before {
+      background: rgb(0 0 0 / 0.55);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+  }
+
+  .site-nav:global(.is-stuck)::before,
+  .site-nav:global(.is-open)::before {
+    opacity: 1;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: var(--max);
+    height: var(--nav-h);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-right: auto;
+    color: var(--color-ash);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: none;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    color: rgb(232 230 225 / 0.78);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-radius: var(--radius-button);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a[aria-current] {
+    color: var(--color-ash);
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    color: var(--color-ash);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-button);
+    cursor: pointer;
+  }
+
+  .nav-toggle-bars {
+    display: grid;
+    gap: 6px;
+    width: 20px;
+  }
+
+  .nav-toggle-bars i {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bars i:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .nav-toggle-bars i:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .nav-menu {
+    padding: 8px var(--margin) 28px;
+  }
+
+  .nav-menu[hidden] {
+    display: none;
+  }
+
+  .nav-menu nav {
+    display: grid;
+  }
+
+  .nav-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-ash);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .nav-menu-cta {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links,
+    .nav-cta {
+      display: inline-flex;
+    }
+
+    .nav-toggle,
+    .nav-menu {
+      display: none !important;
+    }
+  }
+</style>

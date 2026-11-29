@@ -1,0 +1,55 @@
+---
+/**
+ * Section opening: the step number and name in the amber eyebrow, then a two-line title.
+ */
+interface Props {
+  index: string;
+  eyebrow: string;
+  title: string[];
+  id?: string;
+  intro?: string;
+}
+const { index, eyebrow, title, id, intro } = Astro.props;
+---
+
+<header class="section-head" data-reveal>
+  <p class="section-eyebrow"><span class="section-index">{index}</span> {eyebrow}</p>
+  <h2 class="section-title" id={id}>
+    {title.map((line, i) => (i === 0 ? <span>{line}</span> : <><br /><span>{line}</span></>))}
+  </h2>
+  {intro && <p class="section-intro">{intro}</p>}
+</header>
+
+<style>
+  .section-head {
+    max-width: 52rem;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 18px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  .section-title {
+    font-size: var(--t-title);
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+
+  .section-intro {
+    margin-top: 22px;
+    max-width: 46ch;
+    font-size: var(--t-lead);
+    color: rgb(232 230 225 / 0.8);
+  }
+</style>

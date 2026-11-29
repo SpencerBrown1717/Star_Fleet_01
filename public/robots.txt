@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starports.ai/sitemap-index.xml

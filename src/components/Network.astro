@@ -1,0 +1,313 @@
+---
+/**
+ * 03 Network: the world chart from the first site, recolored, with the dossier beside it.
+ * Pick a terminal with the buttons or on the chart; the dossier follows.
+ */
+import SectionHead from './SectionHead.astro';
+import chart from '../art/chart.svg?raw';
+import { network } from '../content/home';
+
+const first = network.sites[0];
+---
+
+<section class="section network" id="network" aria-labelledby="network-title">
+  <div class="frame">
+    <SectionHead index={network.index} eyebrow={network.eyebrow} title={network.title} id="network-title" />
+
+    <ul class="legend" aria-label="Chart key">
+      <li><i class="key key--site"></i>{network.legend[0]}</li>
+      <li><i class="key key--port"></i>{network.legend[1]}</li>
+      <li><i class="key key--orbit"></i>{network.legend[2]}</li>
+    </ul>
+
+    <div class="net-stage">
+      <figure class="chart" data-reveal>
+        <span class="chart-corner">{network.corner}</span>
+        <div class="chart-scroll" set:html={chart} />
+      </figure>
+
+      <aside class="dossier" data-dossier aria-labelledby="dossier-name">
+        <div class="dossier-pick" role="group" aria-label={network.pickLabel}>
+          {
+            network.sites.map((site, i) => (
+              <button class="dossier-btn" type="button" data-site={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {site.name}
+              </button>
+            ))
+          }
+        </div>
+        <div class="dossier-body" aria-live="polite">
+          <p class="dossier-kicker" data-d="kicker">{first.kicker}</p>
+          <h3 class="dossier-name" id="dossier-name" data-d="name">{first.name}</h3>
+          <p class="dossier-place" data-d="place">{first.place}</p>
+          <p class="dossier-text" data-d="body">{first.body}</p>
+          <dl class="dossier-meta" data-d="meta">
+            {
+              first.meta.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script type="application/json" data-sites set:html={JSON.stringify(network.sites)} />
+</section>
+
+<script>
+  type Site = { name: string; kicker: string; place: string; body: string; meta: [string, string][] };
+  const root = document.querySelector<HTMLElement>('[data-dossier]');
+  const sites: Site[] = JSON.parse(document.querySelector('[data-sites]')?.textContent ?? '[]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-site]')];
+  const marks = [...document.querySelectorAll<SVGGElement>('.chart .site')];
+
+  function select(i: number) {
+    const site = sites[i];
+    if (!root || !site) return;
+    const set = (key: string, text: string) => {
+      const el = root.querySelector<HTMLElement>(`[data-d="${key}"]`);
+      if (el) el.textContent = text;
+    };
+    set('kicker', site.kicker);
+    set('name', site.name);
+    set('place', site.place);
+    set('body', site.body);
+    const meta = root.querySelector('[data-d="meta"]');
+    if (meta) {
+      meta.replaceChildren(
+        ...site.meta.map(([k, v]) => {
+          const row = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = k;
+          dd.textContent = v;
+          row.append(dt, dd);
+          return row;
+        }),
+      );
+    }
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    marks.forEach((m, k) => m.classList.toggle('on', k === i));
+  }
+
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  marks.forEach((m) => {
+    const i = sites.findIndex((s) => s.name === m.dataset.name);
+    m.addEventListener('click', () => select(i));
+    m.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        select(i);
+      }
+    });
+  });
+  marks[0]?.classList.add('on');
+</script>
+
+<style>
+  .network {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-small);
+    color: var(--color-pumice);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .key {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .key--site { background: var(--color-amber); }
+  .key--port { background: rgb(232 230 225 / 0.8); }
+  .key--orbit { width: 18px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--color-glacier); }
+
+  .net-stage {
+    display: grid;
+    gap: var(--gutter);
+    margin-top: 28px;
+  }
+
+  @media (min-width: 1100px) {
+    .net-stage {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: start;
+    }
+  }
+
+  .chart {
+    position: relative;
+    margin: 0;
+    padding: 44px 16px 16px;
+    background: var(--glass);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+  }
+
+  .chart-corner {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  /* Phones: the chart keeps a readable size and pans sideways inside its frame */
+  .chart-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .chart-scroll :global(svg) {
+    display: block;
+    width: 100%;
+    min-width: 900px;
+    height: auto;
+  }
+
+  @media (min-width: 900px) {
+    .chart-scroll :global(svg) {
+      min-width: 0;
+    }
+  }
+
+  .chart :global(.grat) { stroke: rgb(232 230 225 / 0.06); stroke-width: 0.6; fill: none; }
+  .chart :global(.grat--major) { stroke: rgb(232 230 225 / 0.12); }
+  .chart :global(.land) { fill: rgb(232 230 225 / 0.035); stroke: rgb(232 230 225 / 0.3); stroke-width: 0.6; stroke-linejoin: round; }
+  .chart :global(.land--inset) { fill: rgb(232 230 225 / 0.05); stroke: rgb(232 230 225 / 0.45); stroke-width: 0.9; }
+  .chart :global(.lane) { fill: none; stroke: rgb(242 182 107 / 0.45); stroke-width: 0.8; }
+  .chart :global(.orbit) { fill: none; stroke: var(--color-glacier); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.8; }
+  .chart :global(.orbit-lbl) { font-family: var(--font-sans); font-size: 14px; fill: var(--color-glacier); }
+  .chart :global(.pdot) { fill: rgb(232 230 225 / 0.85); }
+  .chart :global(.choke .pdot) { fill: none; stroke: var(--color-ash); stroke-width: 1.1; }
+  .chart :global(.plbl) { font-family: var(--font-sans); font-size: 13px; fill: rgb(232 230 225 / 0.7); }
+  .chart :global(.choke .plbl) { fill: var(--color-ash); }
+  .chart :global(.callout) { fill: none; stroke: rgb(242 182 107 / 0.65); stroke-width: 0.8; }
+  .chart :global(.callout-lead) { stroke: rgb(242 182 107 / 0.25); stroke-width: 0.6; stroke-dasharray: 2 4; fill: none; }
+  .chart :global(.inset-bg) { fill: #050505; }
+  .chart :global(.inset-frame) { fill: none; stroke: rgb(242 182 107 / 0.6); stroke-width: 0.9; }
+  .chart :global(.inset-lbl) { font-family: var(--font-sans); font-size: 12px; fill: rgb(232 230 225 / 0.7); }
+  .chart :global(.site) { cursor: pointer; outline: none; }
+  .chart :global(.site .sring) { fill: none; stroke: var(--color-amber); stroke-width: 1; opacity: 0.6; }
+  .chart :global(.site .sdot) { fill: var(--color-amber); }
+  .chart :global(.site .slbl) { font-family: var(--font-sans); font-size: 13px; font-weight: 500; fill: rgb(232 230 225 / 0.85); }
+  .chart :global(.site:hover .sring),
+  .chart :global(.site.on .sring) { opacity: 1; }
+  .chart :global(.site.on .slbl) { fill: var(--color-white); }
+  .chart :global(.site:focus-visible .sring) { stroke: var(--color-glacier); stroke-width: 2; opacity: 1; }
+  .chart :global(.pulse) { stroke: var(--color-amber); stroke-width: 0.8; fill: none; opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion-ok:not([data-motion='paused'])) .chart :global(.pulse) {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 3.4s var(--ease-out) infinite;
+    }
+  }
+
+  @keyframes pulse {
+    0% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(4); }
+  }
+
+  .dossier {
+    padding: 24px;
+    background: var(--glass);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-surface);
+  }
+
+  .dossier-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dossier-btn {
+    min-height: 44px;
+    padding-inline: 14px;
+    color: var(--color-ash);
+    background: transparent;
+    border: 1px solid var(--button-outline);
+    border-radius: var(--radius-button);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .dossier-btn:hover {
+    border-color: var(--button-outline-hover);
+  }
+
+  .dossier-btn[aria-pressed='true'] {
+    color: var(--color-obsidian);
+    background: var(--color-ash);
+    border-color: var(--color-ash);
+  }
+
+  .dossier-body {
+    margin-top: 28px;
+  }
+
+  .dossier-kicker {
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+
+  .dossier-name {
+    margin-top: 8px;
+    font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+  }
+
+  .dossier-place {
+    margin-top: 6px;
+    font-size: var(--t-small);
+    color: var(--color-pumice);
+  }
+
+  .dossier-text {
+    margin-top: 16px;
+    color: rgb(232 230 225 / 0.86);
+  }
+
+  .dossier-meta {
+    margin: 20px 0 0;
+  }
+
+  .dossier-meta :global(div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+    border-top: 1px solid var(--hairline);
+    font-size: var(--t-small);
+  }
+
+  .dossier-meta :global(dt) { color: var(--color-pumice); }
+  .dossier-meta :global(dd) { margin: 0; text-align: right; }
+</style>

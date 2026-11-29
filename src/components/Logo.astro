@@ -1,0 +1,16 @@
+---
+/**
+ * The Starports mark: a gantry crane over the quay line. The crane's arms are amber,
+ * the frame follows the text color around it.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 28, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false" fill="none" stroke-width="1.8" stroke-linecap="round">
+  <path d="M3 25h26M8 25V10h16v15M16 10V4" stroke="currentColor"></path>
+  <path d="M8 10 1.5 13.5M24 10l6.5 3.5" stroke="var(--color-amber)"></path>
+</svg>

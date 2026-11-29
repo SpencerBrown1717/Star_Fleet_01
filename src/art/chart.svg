@@ -1,0 +1,118 @@
+<svg viewBox="0 0 1000 381" role="img" aria-label="World shipping chart: ocean lanes from major container ports converging on three United States starport terminals on the Gulf and Atlantic coasts, then onward to orbit">
+<title>Starports global shipping network</title>
+<g aria-hidden="true">
+<line class="grat grat--major" x1="0.0" y1="0" x2="0.0" y2="380.6"/>
+<line class="grat" x1="83.3" y1="0" x2="83.3" y2="380.6"/>
+<line class="grat" x1="166.7" y1="0" x2="166.7" y2="380.6"/>
+<line class="grat" x1="250.0" y1="0" x2="250.0" y2="380.6"/>
+<line class="grat" x1="333.3" y1="0" x2="333.3" y2="380.6"/>
+<line class="grat" x1="416.7" y1="0" x2="416.7" y2="380.6"/>
+<line class="grat grat--major" x1="500.0" y1="0" x2="500.0" y2="380.6"/>
+<line class="grat" x1="583.3" y1="0" x2="583.3" y2="380.6"/>
+<line class="grat" x1="666.7" y1="0" x2="666.7" y2="380.6"/>
+<line class="grat" x1="750.0" y1="0" x2="750.0" y2="380.6"/>
+<line class="grat" x1="833.3" y1="0" x2="833.3" y2="380.6"/>
+<line class="grat" x1="916.7" y1="0" x2="916.7" y2="380.6"/>
+<line class="grat grat--major" x1="1000.0" y1="0" x2="1000.0" y2="380.6"/>
+<line class="grat" x1="0" y1="16.7" x2="1000" y2="16.7"/>
+<line class="grat grat--major" x1="0" y1="58.3" x2="1000" y2="58.3"/>
+<line class="grat" x1="0" y1="100.0" x2="1000" y2="100.0"/>
+<line class="grat" x1="0" y1="141.7" x2="1000" y2="141.7"/>
+<line class="grat" x1="0" y1="183.3" x2="1000" y2="183.3"/>
+<line class="grat grat--major" x1="0" y1="225.0" x2="1000" y2="225.0"/>
+<line class="grat" x1="0" y1="266.7" x2="1000" y2="266.7"/>
+<line class="grat grat--major" x1="0" y1="308.3" x2="1000" y2="308.3"/>
+<line class="grat" x1="0" y1="350.0" x2="1000" y2="350.0"/>
+</g>
+<g aria-hidden="true">
+<path class="land" d="M33.3 41.7 L38.9 58.3 L50.0 63.9 L61.1 69.4 L77.8 61.1 L97.2 58.3 L125.0 66.7 L136.1 77.8 L152.8 88.9 L155.6 105.6 L161.1 122.2 L172.2 130.6 L183.3 138.9 L188.9 141.7 L208.3 163.9 L227.8 180.6 L244.4 183.3 L258.3 188.9 L269.4 200.0 L280.6 200.0 L269.4 183.3 L255.6 166.7 L247.2 172.2 L238.9 175.0 L230.6 163.9 L230.6 152.8 L241.7 144.4 L255.6 141.7 L266.7 141.7 L275.0 155.6 L277.8 150.0 L275.0 138.9 L288.9 127.8 L291.7 119.4 L302.8 111.1 L313.9 100.0 L319.4 100.0 L333.3 94.4 L347.2 80.6 L322.2 63.9 L322.2 58.3 L305.6 41.7 L277.8 30.6 L236.1 30.6 L194.4 36.1 L152.8 30.6 L111.1 30.6 L66.7 27.8 L38.9 36.1 Z"/>
+<path class="land" d="M375.0 58.3 L355.6 41.7 L347.2 30.6 L333.3 13.9 L311.1 5.6 L338.9 2.8 L408.3 2.8 L438.9 8.3 L444.4 16.7 L425.0 30.6 L394.4 41.7 Z"/>
+<path class="land" d="M275.0 225.0 L280.6 202.8 L291.7 194.4 L302.8 191.7 L327.8 197.2 L355.6 211.1 L366.7 225.0 L377.8 230.6 L394.4 238.9 L402.8 247.2 L391.7 269.4 L388.9 283.3 L366.7 294.4 L352.8 319.4 L338.9 330.6 L327.8 336.1 L319.4 350.0 L311.1 363.9 L311.1 377.8 L291.7 369.4 L297.2 350.0 L297.2 327.8 L302.8 308.3 L305.6 288.9 L291.7 266.7 L280.6 247.2 L275.0 236.1 Z"/>
+<path class="land" d="M452.8 183.3 L472.2 141.7 L483.3 125.0 L505.6 122.2 L530.6 122.2 L555.6 136.1 L569.4 136.1 L591.7 138.9 L597.2 147.2 L605.6 163.9 L619.4 191.7 L641.7 191.7 L633.3 211.1 L613.9 230.6 L611.1 252.8 L597.2 280.6 L588.9 297.2 L577.8 316.7 L555.6 322.2 L547.2 305.6 L533.3 275.0 L536.1 247.2 L525.0 225.0 L508.3 208.3 L488.9 211.1 L463.9 200.0 Z"/>
+<path class="land" d="M475.0 119.4 L475.0 105.6 L494.4 105.6 L500.0 88.9 L511.1 80.6 L522.2 75.0 L530.6 63.9 L513.9 58.3 L530.6 47.2 L541.7 36.1 L569.4 27.8 L597.2 36.1 L625.0 36.1 L666.7 30.6 L708.3 22.2 L750.0 13.9 L791.7 11.1 L819.4 19.4 L861.1 22.2 L888.9 25.0 L944.4 30.6 L972.2 33.3 L1000.0 41.7 L994.4 47.2 L972.2 58.3 L952.8 63.9 L944.4 80.6 L933.3 83.3 L897.2 75.0 L888.9 97.2 L866.7 105.6 L850.0 113.9 L858.3 127.8 L838.9 138.9 L833.3 158.3 L805.6 166.7 L791.7 197.2 L777.8 188.9 L772.2 202.8 L786.1 222.2 L777.8 208.3 L769.4 180.6 L750.0 163.9 L741.7 166.7 L722.2 183.3 L722.2 202.8 L711.1 197.2 L702.8 175.0 L688.9 158.3 L666.7 155.6 L655.6 152.8 L650.0 177.8 L625.0 188.9 L608.3 166.7 L597.2 144.4 L594.4 138.9 L600.0 125.0 L583.3 125.0 L572.2 122.2 L563.9 119.4 L555.6 113.9 L544.4 111.1 L536.1 119.4 L533.3 102.8 L522.2 102.8 L511.1 105.6 L500.0 116.7 L494.4 122.2 L483.3 125.0 Z"/>
+<path class="land" d="M816.7 286.1 L816.7 319.4 L827.8 322.2 L858.3 313.9 L883.3 322.2 L891.7 330.6 L905.6 333.3 L916.7 327.8 L925.0 302.8 L925.0 294.4 L905.6 277.8 L894.4 255.6 L877.8 258.3 L861.1 258.3 L850.0 263.9 L838.9 272.2 Z"/>
+<path class="land" d="M980.6 338.9 L983.3 327.8 L994.4 330.6 L991.7 336.1 L983.3 338.9 L975.0 347.2 L963.9 352.8 L961.1 350.0 L972.2 344.4 Z"/>
+<path class="land" d="M802.8 219.4 L825.0 213.9 L830.6 227.8 L822.2 236.1 L805.6 233.3 Z"/>
+<path class="land" d="M763.9 211.1 L775.0 216.7 L794.4 241.7 L783.3 241.7 Z"/>
+<path class="land" d="M863.9 227.8 L891.7 233.3 L908.3 247.2 L897.2 250.0 L872.2 247.2 Z"/>
+<path class="land" d="M861.1 136.1 L877.8 130.6 L891.7 111.1 L902.8 102.8 L891.7 113.9 L886.1 127.8 L866.7 130.6 Z"/>
+<path class="land" d="M486.1 86.1 L491.7 75.0 L491.7 63.9 L486.1 66.7 L483.3 75.0 Z"/>
+<path class="land" d="M622.2 258.3 L638.9 266.7 L630.6 294.4 L622.2 280.6 Z"/>
+<path class="land" d="M438.9 47.2 L450.0 41.7 L461.1 44.4 L447.2 50.0 Z"/>
+<path class="land" d="M180.6 136.1 L183.3 141.7 L194.4 158.3 L197.2 161.1 L188.9 150.0 L183.3 138.9 Z"/>
+<path class="land" d="M266.7 163.9 L286.1 169.4 L294.4 169.4 L277.8 161.1 Z"/>
+</g>
+<g aria-hidden="true">
+<path class="lane" d="M837.5 138.3 Q558.3 239.2 279.2 200.0"/>
+<path class="lane" d="M858.3 127.5 Q568.8 219.8 279.2 200.0"/>
+<path class="lane" d="M887.8 126.7 Q583.5 209.3 279.2 200.0"/>
+<path class="lane" d="M171.7 131.4 Q225.4 179.7 279.2 200.0"/>
+<path class="lane" d="M279.2 200.0 Q264.5 191.6 249.7 147.1"/>
+<path class="lane" d="M788.3 221.2 Q689.0 214.8 589.7 140.3"/>
+<path class="lane" d="M653.1 155.6 Q621.4 157.9 589.7 140.3"/>
+<path class="lane" d="M589.7 140.3 Q419.7 109.7 249.7 147.1"/>
+<path class="lane" d="M512.5 80.8 Q381.1 74.0 249.7 147.1"/>
+<path class="lane" d="M527.8 76.4 Q388.8 65.7 249.7 147.1"/>
+<path class="lane" d="M371.4 291.4 Q310.6 263.2 249.7 147.1"/>
+<path class="lane" d="M586.1 308.1 Q417.9 285.6 249.7 147.1"/>
+</g>
+<g aria-hidden="true">
+<path class="orbit" d="M249.7 147.1 Q291.7 80.0 301.7 -10.0"/>
+<path class="orbit" d="M249.7 147.1 Q327.7 66.0 377.7 -10.0"/>
+<path class="orbit" d="M249.7 147.1 Q265.7 92.0 241.7 -10.0"/>
+<text class="orbit-lbl" x="391.7" y="22" text-anchor="start">To orbit</text>
+</g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="837.5" cy="138.3" r="2.1"/><text class="plbl" x="830.5" y="146.3" text-anchor="end">Shanghai</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="858.3" cy="127.5" r="2.1"/><text class="plbl" x="851.3" y="120.5" text-anchor="end">Busan</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="887.8" cy="126.7" r="2.1"/><text class="plbl" x="895.8" y="121.7" text-anchor="start">Yokohama</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="788.3" cy="221.2" r="2.1"/><text class="plbl" x="780.3" y="232.2" text-anchor="end">Singapore</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="653.1" cy="155.6" r="2.1"/><text class="plbl" x="645.1" y="149.6" text-anchor="end">Jebel Ali</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="512.5" cy="80.8" r="2.1"/><text class="plbl" x="520.5" y="73.8" text-anchor="start">Rotterdam</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="527.8" cy="76.4" r="2.1"/><text class="plbl" x="536.8" y="85.4" text-anchor="start">Hamburg</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="371.4" cy="291.4" r="2.1"/><text class="plbl" x="380.4" y="298.4" text-anchor="start">Santos</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="586.1" cy="308.1" r="2.1"/><text class="plbl" x="595.1" y="316.1" text-anchor="start">Durban</text></g>
+<g class="port" aria-hidden="true"><circle class="pdot" cx="171.7" cy="131.4" r="2.1"/><text class="plbl" x="162.7" y="125.4" text-anchor="end">Los Angeles</text></g>
+<g class="port choke" aria-hidden="true"><circle class="pdot" cx="279.2" cy="200.0" r="2.6"/><text class="plbl" x="287.2" y="194.0" text-anchor="start">Panama</text></g>
+<g class="port choke" aria-hidden="true"><circle class="pdot" cx="589.7" cy="140.3" r="2.6"/><text class="plbl" x="596.7" y="133.3" text-anchor="start">Suez</text></g>
+<g aria-hidden="true"><rect class="callout" x="215.7" y="131.1" width="68.0" height="32.0"/><path class="callout-lead" d="M215.7 163.1 L292.0 226.0"/><path class="callout-lead" d="M283.7 163.1 L292.0 352.0"/></g>
+<g class="inset">
+<rect class="inset-bg" x="36.0" y="226.0" width="256.0" height="126.0"/>
+<clipPath id="ic"><rect x="36.0" y="226.0" width="256.0" height="126.0"/></clipPath>
+<g clip-path="url(#ic)">
+<path class="land land--inset" d="M52.4 323.8 L62.0 317.8 L64.4 295.0 L87.2 280.6 L105.2 272.2 L120.8 273.4 L136.4 278.2 L158.0 279.4 L174.8 265.0 L202.4 267.4 L222.8 268.6 L238.4 281.8 L246.8 310.6 L257.6 326.2 L268.4 319.0 L269.6 304.6 L263.6 286.6 L255.2 265.0 L255.2 241.0 L52.4 241.0 Z"/>
+<line class="grat" x1="30.8" y1="226.0" x2="30.8" y2="352.0"/>
+<line class="grat" x1="78.8" y1="226.0" x2="78.8" y2="352.0"/>
+<line class="grat" x1="126.8" y1="226.0" x2="126.8" y2="352.0"/>
+<line class="grat" x1="174.8" y1="226.0" x2="174.8" y2="352.0"/>
+<line class="grat" x1="222.8" y1="226.0" x2="222.8" y2="352.0"/>
+<line class="grat" x1="270.8" y1="226.0" x2="270.8" y2="352.0"/>
+<line class="grat" x1="36.0" y1="340.6" x2="292.0" y2="340.6"/>
+<line class="grat" x1="36.0" y1="304.6" x2="292.0" y2="304.6"/>
+<line class="grat" x1="36.0" y1="268.6" x2="292.0" y2="268.6"/>
+<line class="grat" x1="36.0" y1="232.6" x2="292.0" y2="232.6"/>
+</g>
+<rect class="inset-frame" x="36.0" y="226.0" width="256.0" height="126.0"/>
+<text class="inset-lbl" x="45.0" y="241.0">Gulf and Atlantic terminals &#183; enlarged</text>
+<g class="site" tabindex="0" role="button" data-name="Space Coast" data-kicker="Atlantic Terminal" data-place="Cape Canaveral and Kennedy Space Center, Florida" data-body="Deepwater berths beside the busiest launch corridor on Earth. Cargo comes off the ship and onto the range." data-meta="Water::Port Canaveral|Reach::Atlantic and Suez|Role::Primary terminal" aria-label="Space Coast, Cape Canaveral and Kennedy Space Center, Florida">
+<circle class="halo" cx="263.6" cy="286.6" r="17" fill="transparent"/>
+<circle class="pulse" cx="263.6" cy="286.6" r="5" fill="none"/>
+<circle class="sring" cx="263.6" cy="286.6" r="9"/>
+<circle class="sdot" cx="263.6" cy="286.6" r="3.4"/>
+<text class="slbl" x="252.6" y="276.6" text-anchor="end">Space Coast</text>
+</g>
+<g class="site" tabindex="0" role="button" data-name="Starbase Texas" data-kicker="Gulf Terminal" data-place="Boca Chica, Cameron County, Texas" data-body="Ship channel frontage and contiguous industrial acreage next to the heaviest lift vehicle ever flown." data-meta="Water::Brownsville ship channel|Reach::Gulf and Panama|Role::Heavy lift" aria-label="Starbase Texas, Boca Chica, Cameron County, Texas">
+<circle class="halo" cx="65.0" cy="316.7" r="17" fill="transparent"/>
+<circle class="pulse" cx="65.0" cy="316.7" r="5" fill="none"/>
+<circle class="sring" cx="65.0" cy="316.7" r="9"/>
+<circle class="sdot" cx="65.0" cy="316.7" r="3.4"/>
+<text class="slbl" x="76.0" y="320.7" text-anchor="start">Starbase Texas</text>
+</g>
+<g class="site" tabindex="0" role="button" data-name="Starbase Louisiana" data-kicker="Gulf Terminal" data-place="Pecan Island, Vermilion Parish, Louisiana" data-body="Barge and offshore access through the heart of the American energy coast. Propellant, steel, and fabrication at the door." data-meta="Water::Vermilion Bay and GIWW|Reach::Gulf and Panama|Role::Energy and fabrication" aria-label="Starbase Louisiana, Pecan Island, Vermilion Parish, Louisiana">
+<circle class="halo" cx="120.4" cy="272.9" r="17" fill="transparent"/>
+<circle class="pulse" cx="120.4" cy="272.9" r="5" fill="none"/>
+<circle class="sring" cx="120.4" cy="272.9" r="9"/>
+<circle class="sdot" cx="120.4" cy="272.9" r="3.4"/>
+<text class="slbl" x="120.4" y="288.9" text-anchor="middle">Starbase Louisiana</text>
+</g>
+</g>
+</svg>

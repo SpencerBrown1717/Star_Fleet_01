@@ -1,0 +1,51 @@
+<svg viewBox="0 150 480 116" class="art" aria-hidden="true" focusable="false">
+<line class="ln" x1="0.0" y1="238.0" x2="480.0" y2="238.0"/>
+<line class="ln2" x1="0.0" y1="247.0" x2="480.0" y2="247.0"/>
+<line class="ln2" x1="0.0" y1="256.0" x2="480.0" y2="256.0"/>
+<path class="ln3" d="M0 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M34 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M68 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M102 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M136 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M170 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M204 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M238 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M272 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M306 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M340 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M374 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M408 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M442 251.0 q7 -3.5 14 0"/>
+<path class="ln3" d="M476 251.0 q7 -3.5 14 0"/>
+<path class="ln" d="M356 238 H480 M356 238 V216 H480"/>
+<rect class="ln" x="374.0" y="208.0" width="7.0" height="8.0"/>
+<rect class="ln" x="410.0" y="208.0" width="7.0" height="8.0"/>
+<rect class="ln" x="446.0" y="208.0" width="7.0" height="8.0"/>
+<path class="hull" d="M36 238 L50 206 H278 C302 206 322 216 334 228 L332 238 Z"/>
+<rect class="ln" x="58.0" y="172.0" width="44.0" height="34.0"/>
+<rect class="ln" x="72.0" y="158.0" width="16.0" height="14.0"/>
+<rect class="ln2" x="112.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="112.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="112.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="135.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="159.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="182.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="182.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="hot" x="182.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="206.0" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="229.5" y="168.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="193.5" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="181.0" width="22.0" height="11.0"/>
+<rect class="ln2" x="253.0" y="168.5" width="22.0" height="11.0"/>
+<path class="ln3" d="M330 222 Q352 214 374 210"/>
+<path class="ln3" d="M300 208 Q346 202 410 210"/>
+<path class="ln3" d="M446 176 V208 M440 176 H452"/>
+</svg>

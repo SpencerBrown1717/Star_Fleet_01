@@ -1,0 +1,58 @@
+<svg viewBox="0 0 480 300" class="art" aria-hidden="true" focusable="false">
+<path class="limb" d="M-40 300 A 330 330 0 0 1 520 300"/>
+<path class="ln3" d="M-40 312 A 342 342 0 0 1 520 312"/>
+<path class="trace" d="M96 226 C 150 150 250 120 434 96"/>
+<path class="hot" d="M416 88 l24 8 l-22 12 z"/>
+<path class="orbitline" d="M300 60 a 132 46 -14 1 0 .1 0"/>
+<circle class="hot" cx="392.0" cy="44.0" r="4.0"/>
+<line class="ln3" x1="384.0" y1="44.0" x2="376.0" y2="40.0"/>
+<line class="ln3" x1="400.0" y1="44.0" x2="408.0" y2="40.0"/>
+<circle class="star" cx="157.6" cy="34.7" r="1.2"/>
+<circle class="star" cx="39.9" cy="107.8" r="0.9"/>
+<circle class="star" cx="33.1" cy="102.4" r="0.5"/>
+<circle class="star" cx="208.9" cy="19.3" r="0.6"/>
+<circle class="star" cx="204.7" cy="163.1" r="0.6"/>
+<circle class="star" cx="110.5" cy="125.2" r="1.4"/>
+<circle class="star" cx="276.1" cy="81.4" r="1.5"/>
+<circle class="star" cx="27.8" cy="169.1" r="0.8"/>
+<circle class="star" cx="73.5" cy="28.4" r="0.8"/>
+<circle class="star" cx="387.9" cy="40.3" r="1.1"/>
+<circle class="star" cx="305.0" cy="76.8" r="1.0"/>
+<circle class="star" cx="35.4" cy="17.3" r="0.7"/>
+<circle class="star" cx="324.4" cy="87.2" r="0.8"/>
+<circle class="star" cx="280.0" cy="92.1" r="0.8"/>
+<circle class="star" cx="377.8" cy="138.8" r="0.7"/>
+<circle class="star" cx="274.8" cy="105.8" r="1.4"/>
+<circle class="star" cx="347.4" cy="60.7" r="1.5"/>
+<circle class="star" cx="61.3" cy="85.4" r="1.3"/>
+<circle class="star" cx="77.1" cy="98.9" r="0.5"/>
+<circle class="star" cx="318.7" cy="151.3" r="1.1"/>
+<circle class="star" cx="415.7" cy="65.6" r="1.2"/>
+<circle class="star" cx="284.2" cy="116.2" r="1.0"/>
+<circle class="star" cx="399.1" cy="185.5" r="1.0"/>
+<circle class="star" cx="316.8" cy="17.5" r="1.2"/>
+<circle class="star" cx="308.9" cy="194.7" r="1.3"/>
+<circle class="star" cx="139.2" cy="79.3" r="1.2"/>
+<circle class="star" cx="16.6" cy="93.7" r="0.7"/>
+<circle class="star" cx="60.8" cy="17.2" r="1.3"/>
+<circle class="star" cx="66.5" cy="53.0" r="0.9"/>
+<circle class="star" cx="413.8" cy="21.3" r="0.9"/>
+<circle class="star" cx="263.1" cy="173.8" r="1.3"/>
+<circle class="star" cx="410.3" cy="58.9" r="0.9"/>
+<circle class="star" cx="173.9" cy="174.0" r="1.5"/>
+<circle class="star" cx="76.6" cy="39.5" r="0.7"/>
+<circle class="star" cx="115.2" cy="98.1" r="1.1"/>
+<circle class="star" cx="129.0" cy="6.8" r="0.9"/>
+<circle class="star" cx="178.8" cy="113.6" r="1.5"/>
+<circle class="star" cx="329.2" cy="103.9" r="1.1"/>
+<circle class="star" cx="322.5" cy="16.3" r="1.4"/>
+<circle class="star" cx="371.0" cy="172.2" r="1.3"/>
+<circle class="star" cx="189.6" cy="81.8" r="0.6"/>
+<circle class="star" cx="302.8" cy="17.8" r="0.6"/>
+<circle class="star" cx="103.7" cy="36.8" r="0.8"/>
+<circle class="star" cx="30.6" cy="6.0" r="0.7"/>
+<circle class="star" cx="53.5" cy="75.1" r="0.5"/>
+<circle class="star" cx="415.2" cy="122.7" r="0.6"/>
+<line class="ln3" x1="96.0" y1="226.0" x2="96.0" y2="244.0"/>
+<path class="ln3" d="M88 244 h16"/>
+</svg>

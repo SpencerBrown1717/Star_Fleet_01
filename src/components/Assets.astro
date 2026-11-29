@@ -1,0 +1,125 @@
+---
+import SectionHead from './SectionHead.astro';
+import { assets, type AssetIcon } from '../content/home';
+
+const icons: Record<AssetIcon, string> = {
+  vessel: 'M3 16h18l-2.5 4h-13zM6 16V11h8v5M8 11V8h3v3M15 13h3v3',
+  crane: 'M5 21V5h4v16M3 21h18M9 6h11M20 6v5M18.5 11h3v2h-3zM7 5V3',
+  dock: 'M3 10l9-6 9 6M5 10v10h14V10M9 20v-6h6v6',
+  truck: 'M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01',
+  energy: 'M7 21V9a5 5 0 0 1 10 0v12M4 21h16M12 4V2M10 13h4',
+  land: 'M3 19l5-8 4 5 3-3 6 6zM3 19h18M16 7a2 2 0 1 0 0-.01',
+  risk: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+  ops: 'M3 4h18v12H3zM8 20h8M12 16v4M6 12l3-3 3 2 5-5',
+};
+---
+
+<section class="section assets" id="assets" aria-labelledby="assets-title">
+  <div class="frame">
+    <SectionHead index={assets.index} eyebrow={assets.eyebrow} title={assets.title} id="assets-title" />
+    <ol class="asset-grid">
+      {
+        assets.items.map((item) => (
+          <li class="asset" data-reveal>
+            <div class="asset-top">
+              <svg class="asset-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={icons[item.icon]} />
+              </svg>
+              <span class="asset-n">{item.n}</span>
+            </div>
+            <h3 class="asset-title">{item.title}</h3>
+            <p class="asset-body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .assets {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .asset-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: clamp(48px, 6vw, 80px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 640px) {
+    .asset-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .asset-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .asset {
+    padding: 28px 24px 32px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 640px) {
+    .asset {
+      padding-left: 24px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .asset:nth-child(2n + 1) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .asset:nth-child(2n + 1) {
+      padding-left: 24px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .asset:nth-child(4n + 1) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  .asset-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .asset-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--color-amber);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .asset-n {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-pumice);
+  }
+
+  .asset-title {
+    margin-top: 28px;
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  }
+
+  .asset-body {
+    margin-top: 10px;
+    color: rgb(232 230 225 / 0.8);
+  }
+</style>

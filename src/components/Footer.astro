@@ -1,0 +1,146 @@
+---
+import Logo from './Logo.astro';
+import { footer } from '../content/home';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="footer-mark" href="#top" aria-label="Starports home"><Logo size={30} /></a>
+      <p class="footer-name">Starports</p>
+      <p class="footer-mission">{footer.mission}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      {
+        footer.columns.map((column) => (
+          <div class="footer-col">
+            <h2 class="footer-col-title">{column.title}</h2>
+            <ul>
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="footer-base">
+    <p class="footer-base-row">{footer.base.map((item) => <span>{item}</span>)}</p>
+    <p class="footer-note">{footer.note}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--color-obsidian);
+    border-top: 1px solid var(--hairline);
+    font-size: var(--t-small);
+    color: var(--color-pumice);
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: var(--iris-rule);
+    opacity: 0.7;
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 48px;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 80px var(--margin) 56px;
+  }
+
+  @media (min-width: 900px) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--gutter);
+    }
+  }
+
+  .footer-mark {
+    display: inline-flex;
+    color: var(--color-ash);
+  }
+
+  .footer-name {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-ash);
+  }
+
+  .footer-mission {
+    margin-top: 10px;
+    max-width: 32ch;
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px var(--gutter);
+  }
+
+  .footer-col-title {
+    margin-bottom: 14px;
+    font-family: var(--font-sans);
+    font-size: var(--t-small);
+    font-weight: 500;
+    line-height: var(--lh-body);
+    color: var(--color-ash);
+  }
+
+  .footer-col ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--color-pumice);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover {
+    color: var(--color-ash);
+  }
+
+  .footer-base {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 20px var(--margin) calc(32px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--hairline);
+  }
+
+  .footer-base-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    color: rgb(232 230 225 / 0.72);
+  }
+
+  .footer-note {
+    margin-top: 20px;
+    max-width: 92ch;
+    font-size: var(--t-micro);
+    line-height: 1.6;
+  }
+</style>
