@@ -272,8 +272,8 @@ export function mountDiorama(root: HTMLElement) {
     if (!c.inRocket) dyn.glacier.box(c.at[0], c.at[1], c.at[2], 6.2, 2.6, 2.5);
 
     // The vehicle: rolls out flat, goes vertical on the pad, then leaves
-    const rollout = clamp((p - 3.55) / 0.3);
-    const raise = clamp((p - 3.85) / 0.3);
+    const rollout = clamp((p - 3.5) / 0.22);
+    const raise = clamp((p - 3.72) / 0.23);
     const base: Vec = [lerp(256, PAD[0], easeInOut(rollout)), 3 + (1 - raise) * 2.6, PAD[2] + 1];
     const ang = (1 - easeInOut(raise)) * (Math.PI / 2);
     let dir: Vec = [Math.sin(ang), Math.cos(ang), 0];
@@ -294,7 +294,7 @@ export function mountDiorama(root: HTMLElement) {
       }
       dyn.trail.poly(pts);
     }
-    if (p > 3.55) rocket(dyn.glacier, base, dir, [0, 0, 1]);
+    if (p > 3.5) rocket(dyn.glacier, base, dir, [0, 0, 1]);
 
     drawLinesAll();
 
