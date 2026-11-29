@@ -151,8 +151,8 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
     ({ w, h } = fitCanvas(canvas, ctx!, 2));
     const wide = w >= 900;
     // Wide screens: the globe sits to the right of the headline. Phones: low, behind the copy.
-    const scale = wide ? Math.min(h * 0.42, w * 0.26) : Math.min(w * 0.62, h * 0.34);
-    const shiftX = wide ? w * 0.24 : w * 0.16;
+    const scale = wide ? Math.min(h * 0.33, w * 0.21) : Math.min(w * 0.62, h * 0.34);
+    const shiftX = wide ? w * 0.25 : w * 0.16;
     const shiftY = wide ? h * 0.02 : h * 0.24;
     view.set({ eye, target: [0, 0, 0], fov: 30 }, w, h, shiftX, shiftY);
     // Focal length chosen so the globe's radius is about `scale` pixels on screen

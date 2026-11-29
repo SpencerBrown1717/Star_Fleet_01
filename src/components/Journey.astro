@@ -208,7 +208,8 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     height: 100svh;
     margin-inline: auto;
     padding-inline: var(--margin);
-    scroll-margin-top: 0;
+    /* Land each step flush with the top, past the page's scroll padding for the nav */
+    scroll-margin-top: calc(-1 * var(--nav-h));
   }
 
   :global(.motion-ok) .chain-card {
@@ -236,6 +237,7 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     margin-top: -112px;
     height: 112px;
     pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.9) 30%, transparent);
   }
 
   .chain-hud-inner {
