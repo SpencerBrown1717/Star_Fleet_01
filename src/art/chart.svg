@@ -93,26 +93,26 @@
 </g>
 <rect class="inset-frame" x="36.0" y="226.0" width="256.0" height="126.0"/>
 <text class="inset-lbl" x="45.0" y="241.0">Gulf and Atlantic terminals &#183; enlarged</text>
-<g class="site" tabindex="0" role="button" data-name="Space Coast" data-kicker="Atlantic Terminal" data-place="Cape Canaveral and Kennedy Space Center, Florida" data-body="Deepwater berths beside the busiest launch corridor on Earth. Cargo comes off the ship and onto the range." data-meta="Water::Port Canaveral|Reach::Atlantic and Suez|Role::Primary terminal" aria-label="Space Coast, Cape Canaveral and Kennedy Space Center, Florida">
-<circle class="halo" cx="263.6" cy="286.6" r="17" fill="transparent"/>
+<g class="site" data-name="Space Coast" data-kicker="Atlantic Terminal" data-place="Cape Canaveral and Kennedy Space Center, Florida" data-body="Deepwater berths beside the busiest launch corridor on Earth. Cargo comes off the ship and onto the range." data-meta="Water::Port Canaveral|Reach::Atlantic and Suez|Role::Primary terminal" aria-label="Space Coast, Cape Canaveral and Kennedy Space Center, Florida">
+<circle class="halo" cx="263.6" cy="286.6" r="24" fill="transparent"/>
 <circle class="pulse" cx="263.6" cy="286.6" r="5" fill="none"/>
 <circle class="sring" cx="263.6" cy="286.6" r="9"/>
 <circle class="sdot" cx="263.6" cy="286.6" r="3.4"/>
-<text class="slbl" x="252.6" y="276.6" text-anchor="end">Space Coast</text>
+<text class="slbl" x="252.6" y="276.6" text-anchor="end">SPACE COAST</text>
 </g>
-<g class="site" tabindex="0" role="button" data-name="Starbase Texas" data-kicker="Gulf Terminal" data-place="Boca Chica, Cameron County, Texas" data-body="Ship channel frontage and contiguous industrial acreage next to the heaviest lift vehicle ever flown." data-meta="Water::Brownsville ship channel|Reach::Gulf and Panama|Role::Heavy lift" aria-label="Starbase Texas, Boca Chica, Cameron County, Texas">
-<circle class="halo" cx="65.0" cy="316.7" r="17" fill="transparent"/>
+<g class="site" data-name="Starbase Texas" data-kicker="Gulf Terminal" data-place="Boca Chica, Cameron County, Texas" data-body="Ship channel frontage and contiguous industrial acreage next to the heaviest lift vehicle ever flown." data-meta="Water::Brownsville ship channel|Reach::Gulf and Panama|Role::Heavy lift" aria-label="Starbase Texas, Boca Chica, Cameron County, Texas">
+<circle class="halo" cx="65.0" cy="316.7" r="24" fill="transparent"/>
 <circle class="pulse" cx="65.0" cy="316.7" r="5" fill="none"/>
 <circle class="sring" cx="65.0" cy="316.7" r="9"/>
 <circle class="sdot" cx="65.0" cy="316.7" r="3.4"/>
-<text class="slbl" x="76.0" y="320.7" text-anchor="start">Starbase Texas</text>
+<text class="slbl" x="76.0" y="320.7" text-anchor="start">STARBASE TEXAS</text>
 </g>
-<g class="site" tabindex="0" role="button" data-name="Starbase Louisiana" data-kicker="Gulf Terminal" data-place="Pecan Island, Vermilion Parish, Louisiana" data-body="Barge and offshore access through the heart of the American energy coast. Propellant, steel, and fabrication at the door." data-meta="Water::Vermilion Bay and GIWW|Reach::Gulf and Panama|Role::Energy and fabrication" aria-label="Starbase Louisiana, Pecan Island, Vermilion Parish, Louisiana">
-<circle class="halo" cx="120.4" cy="272.9" r="17" fill="transparent"/>
+<g class="site" data-name="Starbase Louisiana" data-kicker="Gulf Terminal" data-place="Pecan Island, Vermilion Parish, Louisiana" data-body="Barge and offshore access through the heart of the American energy coast. Propellant, steel, and fabrication at the door." data-meta="Water::Vermilion Bay and GIWW|Reach::Gulf and Panama|Role::Energy and fabrication" aria-label="Starbase Louisiana, Pecan Island, Vermilion Parish, Louisiana">
+<circle class="halo" cx="120.4" cy="272.9" r="24" fill="transparent"/>
 <circle class="pulse" cx="120.4" cy="272.9" r="5" fill="none"/>
 <circle class="sring" cx="120.4" cy="272.9" r="9"/>
 <circle class="sdot" cx="120.4" cy="272.9" r="3.4"/>
-<text class="slbl" x="120.4" y="288.9" text-anchor="middle">Starbase Louisiana</text>
+<text class="slbl" x="120.4" y="288.9" text-anchor="middle">STARBASE LOUISIANA</text>
 </g>
 </g>
 </svg>

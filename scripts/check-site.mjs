@@ -61,7 +61,7 @@ function corpus(html) {
 
 const legacy = readFileSync(join(root, 'legacy/index.html'), 'utf8');
 const page = readFileSync(join(dist, 'index.html'), 'utf8');
-const have = corpus(page).toLowerCase();
+const have = corpus(page);
 
 // Glyphs that were decoration, not words: bullets and arrows
 const decoration = /^[●↓↑→←·\s]+$/;
@@ -70,7 +70,7 @@ const oldPhrases = [...new Set(phrases(legacy).map((p) => p.replace(/[↑↓→]
 );
 let missing = 0;
 for (const p of oldPhrases) {
-  if (!have.includes(p.toLowerCase())) {
+  if (!have.includes(p)) {
     missing++;
     fail(`Missing words from the first site: "${p}"`);
   }

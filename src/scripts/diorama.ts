@@ -153,15 +153,15 @@ function rocket(out: Lines, base: Vec, dir: Vec, side: Vec) {
   }
 }
 
-export function mountDiorama(root: HTMLElement) {
+export function mountDiorama(root: HTMLElement, layoutPreference: MediaQueryList) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-diorama]');
   const track = root.querySelector<HTMLElement>('[data-track]');
   const fill = root.querySelector<HTMLElement>('[data-hud-fill]');
-  const ticks = [...root.querySelectorAll<HTMLButtonElement>('[data-tick]')];
+  const ticks = [...root.querySelectorAll<HTMLAnchorElement>('[data-tick]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
-  if (!canvas || !track) return;
+  if (!canvas || !track || !('ResizeObserver' in window) || !('IntersectionObserver' in window)) return false;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const scene = buildStatic();
   const dyn = { line: new Lines(), glacier: new Lines(), trail: new Lines(), strong: new Lines() };
@@ -211,6 +211,7 @@ export function mountDiorama(root: HTMLElement) {
 
   function frame(now: number) {
     raf = 0;
+    if (!layoutPreference.matches || !visible || document.hidden) return;
     readScroll();
     const p = progress;
     const time = now / 1000;
@@ -303,11 +304,14 @@ export function mountDiorama(root: HTMLElement) {
     if (fill) fill.style.transform = `scaleX(${clamp(p / (STEPS - 1))})`;
     if (step !== current) {
       current = step;
-      ticks.forEach((tick, k) => tick.toggleAttribute('aria-current', k === step));
+      ticks.forEach((tick, k) => {
+        if (k === step) tick.setAttribute('aria-current', 'step');
+        else tick.removeAttribute('aria-current');
+      });
       root.dataset.step = String(step);
     }
 
-    if (visible && ambient && !document.hidden) raf = requestAnimationFrame(frame);
+    if (ambient) raf = requestAnimationFrame(frame);
   }
 
   function drawLinesAll() {
@@ -322,20 +326,23 @@ export function mountDiorama(root: HTMLElement) {
   }
 
   const kick = () => {
-    if (!raf && visible) raf = requestAnimationFrame(frame);
+    if (!raf && visible && layoutPreference.matches && !document.hidden) raf = requestAnimationFrame(frame);
   };
 
+  root.setAttribute('data-chain-ready', '');
   layout();
   new ResizeObserver(() => { layout(); kick(); }).observe(canvas);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; kick(); }, { rootMargin: '100px' }).observe(root);
   addEventListener('scroll', kick, { passive: true });
   document.addEventListener('visibilitychange', kick);
   document.addEventListener('starports:motion', kick);
-
-  ticks.forEach((tick, k) =>
-    tick.addEventListener('click', () => {
-      panels[k]?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    }),
-  );
+  layoutPreference.addEventListener('change', () => {
+    if (!layoutPreference.matches) {
+      ticks[current]?.removeAttribute('aria-current');
+      current = -1;
+    }
+    kick();
+  });
   canvas.dataset.ready = 'true';
+  return true;
 }

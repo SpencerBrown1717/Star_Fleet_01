@@ -15,7 +15,6 @@ const globeData = JSON.stringify({
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <canvas class="hero-globe" data-globe={globeData} aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-port" aria-hidden="true">
     <div class="hero-horizon"></div>
@@ -23,15 +22,20 @@ const globeData = JSON.stringify({
   </div>
 
   <div class="hero-inner">
-    <p class="hero-eyebrow">{hero.eyebrow}</p>
-    <h1 class="hero-title" id="hero-title">{hero.title[0]}<br /><em>{hero.title[1]}</em></h1>
-    <div class="hero-copy">
-      <p class="hero-lede">{hero.lede}</p>
-      <p class="hero-small">{hero.small}</p>
-      <div class="hero-actions">
-        <Button href={hero.primary.href} size="lg" data-cta="hero">{hero.primary.label}</Button>
-        <Button href={hero.secondary.href} variant="secondary" size="lg">{hero.secondary.label}</Button>
+    <div class="hero-story">
+      <p class="hero-eyebrow">{hero.eyebrow}</p>
+      <h1 class="hero-title" id="hero-title">{hero.title[0]}<br /><em>{hero.title[1]}</em></h1>
+      <div class="hero-copy">
+        <p class="hero-lede">{hero.lede}</p>
+        <p class="hero-small">{hero.small}</p>
+        <div class="hero-actions">
+          <Button href={hero.primary.href} size="lg" data-cta="hero">{hero.primary.label}</Button>
+          <Button href={hero.secondary.href} variant="secondary" size="lg">{hero.secondary.label}</Button>
+        </div>
       </div>
+    </div>
+    <div class="hero-scene" aria-hidden="true">
+      <canvas class="hero-globe" data-globe={globeData} aria-hidden="true"></canvas>
     </div>
   </div>
 
@@ -48,26 +52,50 @@ const globeData = JSON.stringify({
 <style>
   .hero {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    min-height: max(100svh, 720px);
+    display: grid;
     overflow: hidden;
     isolation: isolate;
+  }
+
+  .hero-scene {
+    position: relative;
+    min-width: 0;
+    min-height: clamp(250px, 74vw, 460px);
+    isolation: isolate;
+    pointer-events: none;
+  }
+
+  /* A quiet horizon remains in the same frame if the canvas cannot load. */
+  .hero-scene::before {
+    content: '';
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: min(68%, 336px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 1px solid rgb(var(--amethyst-hot-rgb) / 0.25);
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 25%, rgb(var(--amethyst-rgb) / 0.15), transparent 68%), var(--color-obsidian);
+    box-shadow: 0 0 80px rgb(var(--amethyst-rgb) / 0.14);
+  }
+
+  .hero-scene:has(.hero-globe[data-ready])::before {
+    visibility: hidden;
   }
 
   .hero-globe {
     position: absolute;
     inset: 0;
-    z-index: -2;
     width: 100%;
     height: 100%;
+    mask-image: radial-gradient(ellipse 67% 56% at 50% 51%, #000 53%, transparent 100%);
   }
 
   .hero-glow {
     position: absolute;
     inset: 0;
-    z-index: -3;
+    z-index: -1;
     background: var(--hero-glow);
   }
 
@@ -75,16 +103,16 @@ const globeData = JSON.stringify({
   .hero-port {
     position: absolute;
     inset: auto 0 0;
-    z-index: -1;
-    height: clamp(120px, 22svh, 220px);
+    z-index: 1;
+    height: clamp(112px, 18svh, 184px);
     pointer-events: none;
   }
 
   .hero-port::before {
     content: '';
     position: absolute;
-    inset: -80px 0 0;
-    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.85) 42%, #000 70%);
+    inset: -26px 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.7) 53%, #000 88%);
   }
 
   .hero-horizon {
@@ -99,6 +127,7 @@ const globeData = JSON.stringify({
   .hero-skyline {
     position: absolute;
     inset: 0;
+    mask-image: linear-gradient(to bottom, transparent, #000 29%);
   }
 
   .hero-skyline :global(svg) {
@@ -107,12 +136,23 @@ const globeData = JSON.stringify({
     height: 100%;
   }
 
+  .hero-skyline :global(.hull) {
+    stroke: rgb(var(--amber-rgb) / 0.68);
+  }
+
   .hero-inner {
-    position: relative;
+    display: grid;
     width: 100%;
     max-width: var(--max);
     margin-inline: auto;
-    padding: calc(var(--nav-h) + clamp(40px, 9svh, 120px)) var(--margin) clamp(200px, 30svh, 300px);
+    padding: calc(var(--nav-h) + clamp(28px, 5.6svh, 56px)) var(--margin) 48px;
+    gap: clamp(12px, 3vw, 26px);
+  }
+
+  .hero-story {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 37rem);
   }
 
   .hero-eyebrow {
@@ -122,9 +162,9 @@ const globeData = JSON.stringify({
   }
 
   .hero-title {
-    margin-top: 20px;
-    font-size: clamp(4rem, 2rem + 9vw, 11rem);
-    line-height: 0.9;
+    margin-top: clamp(12px, 2vw, 22px);
+    font-size: clamp(4rem, 1.75rem + 10vw, 7.5rem);
+    line-height: 0.87;
     letter-spacing: -0.02em;
   }
 
@@ -139,9 +179,9 @@ const globeData = JSON.stringify({
 
   .hero-copy {
     display: grid;
-    gap: 16px;
+    gap: clamp(10px, 1.5vw, 16px);
     max-width: 34rem;
-    margin-top: clamp(28px, 4svh, 44px);
+    margin-top: clamp(22px, 3.8svh, 38px);
   }
 
   .hero-lede {
@@ -150,14 +190,14 @@ const globeData = JSON.stringify({
   }
 
   .hero-small {
-    color: var(--color-pumice);
+    color: rgb(var(--ash-rgb) / 0.76);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   @media (max-width: 479px) {
@@ -175,6 +215,7 @@ const globeData = JSON.stringify({
     gap: 10px;
     font-size: var(--t-micro);
     color: var(--color-pumice);
+    z-index: 2;
   }
 
   .hero-scroll i {
@@ -185,6 +226,26 @@ const globeData = JSON.stringify({
   }
 
   @media (min-width: 900px) {
+    .hero {
+      align-items: center;
+      min-height: max(100svh, 720px);
+    }
+
+    .hero-inner {
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      align-items: center;
+      padding-block: calc(var(--nav-h) + clamp(30px, 4svh, 56px)) clamp(110px, 16svh, 150px);
+    }
+
+    .hero-title {
+      font-size: clamp(6rem, 2rem + 8.5vw, 10.4rem);
+    }
+
+    .hero-scene {
+      min-height: clamp(410px, 66svh, 690px);
+      margin-inline-end: calc(var(--margin) * -0.7);
+    }
+
     .hero-scroll {
       display: flex;
     }
@@ -200,17 +261,6 @@ const globeData = JSON.stringify({
 
   .motion-toggle[hidden] {
     display: none;
-  }
-
-  /* Text sits over the globe on phones, so give it a shade to read against */
-  @media (max-width: 899px) {
-    .hero-copy {
-      text-shadow: 0 1px 18px #000, 0 0 2px #000;
-    }
-
-    .hero-copy :global(.button) {
-      text-shadow: none;
-    }
   }
 </style>
 

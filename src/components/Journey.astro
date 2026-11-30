@@ -31,7 +31,7 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     <div class="chain-track" data-track>
       {
         journey.stages.map((stage) => (
-          <article class="chain-panel" id={`step-${stage.id}`} data-panel aria-labelledby={`step-${stage.id}-title`}>
+          <article class="chain-panel" id={`step-${stage.id}`} data-panel tabindex="-1" aria-labelledby={`step-${stage.id}-title`}>
             <div class="chain-card">
               <p class="chain-step">{stage.step}</p>
               <h3 class="chain-title" id={`step-${stage.id}-title`}>{stage.title}</h3>
@@ -53,10 +53,10 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
         <div class="chain-ticks">
           {
             journey.stages.map((stage, i) => (
-              <button class="chain-tick" type="button" data-tick aria-current={i === 0 ? 'step' : undefined}>
+              <a class="chain-tick" href={`#step-${stage.id}`} data-tick>
                 <span class="chain-tick-n">{String(i + 1).padStart(2, '0')}</span>
                 <span class="chain-tick-l">{stage.title}</span>
-              </button>
+              </a>
             ))
           }
         </div>
@@ -68,7 +68,18 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
 <script>
   import { mountDiorama } from '../scripts/diorama';
   const root = document.querySelector<HTMLElement>('[data-chain]');
-  if (root && document.documentElement.classList.contains('motion-ok')) mountDiorama(root);
+  if (root) {
+    const chain = root;
+    const layout = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 540px)');
+    const initialAnchor = document.getElementById(location.hash.slice(1));
+
+    if (layout.matches && mountDiorama(chain, layout)) {
+      initialAnchor?.scrollIntoView({ behavior: 'instant' });
+    }
+    layout.addEventListener('change', () => {
+      if (layout.matches && !chain.hasAttribute('data-chain-ready')) mountDiorama(chain, layout);
+    });
+  }
 </script>
 
 <style>
@@ -81,15 +92,21 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     padding-bottom: clamp(48px, 6vw, 80px);
   }
 
+  .chain {
+    --chain-controls-height: calc(86px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+
   /* Still mode: six cards in a grid, each with its drawing */
   .chain-stage,
-  .chain-hud,
   .chain-tail {
     display: none;
   }
 
   .chain-track {
     display: grid;
+    width: 100%;
     gap: var(--gutter);
     max-width: var(--max);
     margin-inline: auto;
@@ -116,6 +133,19 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     background: var(--glass);
     border: 1px solid var(--hairline);
     border-radius: var(--radius-surface);
+  }
+
+  .chain-panel:target .chain-card {
+    border-color: rgb(var(--glacier-rgb) / 0.5);
+  }
+
+  .chain-panel:focus-visible {
+    outline: none;
+  }
+
+  .chain-panel:focus-visible .chain-card {
+    outline: 2px solid var(--color-glacier);
+    outline-offset: 3px;
   }
 
   .chain-step {
@@ -163,92 +193,102 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     max-height: 220px;
   }
 
-  /* Animated mode */
-  :global(.motion-ok) .chain {
-    position: relative;
+  .chain-hud {
+    order: -1;
+    margin-bottom: 20px;
   }
 
-  :global(.motion-ok) .chain-stage {
-    display: block;
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: hidden;
-  }
+  /* Enhance the stage only after the canvas is ready and has room to breathe. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+    .chain[data-chain-ready] {
+      position: relative;
+      display: block;
+    }
 
-  :global(.motion-ok) .chain-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+    .chain[data-chain-ready] .chain-stage {
+      display: block;
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
 
-  :global(.motion-ok) .chain-fade {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(to bottom, #000 0, transparent 14%, transparent 80%, #000 100%),
-      radial-gradient(60% 50% at 62% 40%, rgb(111 82 255 / 0.07), transparent 70%);
-  }
+    .chain[data-chain-ready] .chain-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
 
-  :global(.motion-ok) .chain-track {
-    display: block;
-    position: relative;
-    z-index: 1;
-    max-width: none;
-    margin-top: -100svh;
-    padding: 0;
-    pointer-events: none;
-  }
+    .chain[data-chain-ready] .chain-fade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, #000 0, transparent 14%, transparent 72%, #000 100%),
+        radial-gradient(60% 50% at 62% 40%, rgb(var(--amethyst-rgb) / 0.11), transparent 70%);
+    }
 
-  :global(.motion-ok) .chain-panel {
-    display: flex;
-    align-items: center;
-    max-width: var(--max);
-    height: 100svh;
-    margin-inline: auto;
-    padding-inline: var(--margin);
-    /* Land each step flush with the top, past the page's scroll padding for the nav */
-    scroll-margin-top: calc(-1 * var(--nav-h));
-  }
+    .chain[data-chain-ready] .chain-track {
+      display: block;
+      position: relative;
+      z-index: 1;
+      max-width: none;
+      margin-top: -100svh;
+      padding: 0;
+      pointer-events: none;
+    }
 
-  :global(.motion-ok) .chain-card {
-    height: auto;
-    max-width: 25rem;
-    pointer-events: auto;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 50%, rgb(0 0 0 / 0.2)), rgb(0 0 0 / 0.55);
-    border-color: var(--hairline-strong);
-  }
+    .chain[data-chain-ready] .chain-panel {
+      display: flex;
+      align-items: center;
+      max-width: var(--max);
+      height: 100svh;
+      margin-inline: auto;
+      padding-inline: var(--margin);
+      scroll-margin-top: calc(-1 * var(--nav-h));
+    }
 
-  :global(.motion-ok) .chain-art {
-    display: none;
-  }
+    .chain[data-chain-ready] .chain-card {
+      height: auto;
+      max-width: 25rem;
+      pointer-events: auto;
+      background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent), rgb(0 0 0 / 0.72);
+      border-color: var(--hairline-strong);
+    }
 
-  :global(.motion-ok) .chain-tail {
-    display: block;
-    height: 80svh;
-  }
+    .chain[data-chain-ready] .chain-panel:target .chain-card {
+      border-color: rgb(var(--glacier-rgb) / 0.5);
+    }
 
-  :global(.motion-ok) .chain-hud {
-    display: block;
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    margin-top: -112px;
-    height: 112px;
-    pointer-events: none;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.9) 30%, transparent);
+    .chain[data-chain-ready] .chain-art {
+      display: none;
+    }
+
+    .chain[data-chain-ready] .chain-tail {
+      display: block;
+      height: 80svh;
+    }
+
+    .chain[data-chain-ready] .chain-hud {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      height: var(--chain-controls-height);
+      margin: calc(-1 * var(--chain-controls-height)) 0 0;
+      pointer-events: none;
+      background: linear-gradient(to top, #000 40%, transparent);
+    }
   }
 
   .chain-hud-inner {
     max-width: var(--max);
     margin-inline: auto;
-    padding: 0 var(--margin) calc(16px + env(safe-area-inset-bottom));
+    padding: 0 var(--margin) calc(12px + env(safe-area-inset-bottom));
     pointer-events: auto;
   }
 
   .chain-hud-bar {
-    height: 1px;
+    height: 2px;
     background: var(--hairline-strong);
   }
 
@@ -264,26 +304,36 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
   .chain-ticks {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 5px;
   }
 
   .chain-tick {
     display: grid;
     justify-items: start;
     gap: 2px;
-    min-height: 64px;
-    padding: 12px 8px 0 0;
+    min-height: 56px;
+    align-content: center;
+    padding: 6px 10px;
     color: var(--color-pumice);
     background: none;
-    border: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
     font: inherit;
+    line-height: 1.1;
     text-align: left;
-    cursor: pointer;
-    transition: color 0.2s;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
   }
 
   .chain-tick:hover,
   .chain-tick[aria-current] {
     color: var(--color-ash);
+  }
+
+  .chain-tick[aria-current] {
+    border-color: rgb(var(--glacier-rgb) / 0.25);
+    background: rgb(var(--glacier-rgb) / 0.08);
   }
 
   .chain-tick[aria-current] .chain-tick-n {
@@ -299,33 +349,40 @@ const art = { berth, discharge, yard, haul, integrate, orbit };
     font-size: var(--t-small);
   }
 
-  @media (max-width: 899px) {
-    :global(.motion-ok) .chain-panel {
+  @media (max-width: 899px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+    .chain[data-chain-ready] .chain-panel {
       align-items: flex-end;
-      padding-bottom: 128px;
+      padding-bottom: calc(var(--chain-controls-height) + 18px);
     }
 
-    :global(.motion-ok) .chain-card {
+    .chain[data-chain-ready] .chain-card {
       max-width: none;
-      padding: 22px;
+      padding: 20px;
     }
 
-    :global(.motion-ok) .chain-body {
+    .chain[data-chain-ready] .chain-body {
       font-size: 1rem;
     }
+  }
 
-    .chain-tick-l {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+  @media (max-width: 639px) {
+    .chain {
+      --chain-controls-height: calc(118px + env(safe-area-inset-bottom));
+    }
+
+    .chain-ticks {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .chain-tick {
       justify-items: center;
-      padding-right: 0;
+      min-height: 46px;
+      padding: 5px 4px;
+      text-align: center;
+    }
+
+    .chain-tick-l {
+      font-size: var(--t-micro);
     }
   }
 </style>

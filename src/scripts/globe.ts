@@ -111,6 +111,8 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
 
   const dots: Vec[] = [];
   for (let i = 0; i < land.length; i += 2) dots.push(toVec(land[i], land[i + 1]));
+  const waypoints = [...data.ports, ...data.chokepoints].map((place) => toVec(place.lat, place.lon));
+  const terminalPoints = data.terminals.map((place) => toVec(place.lat, place.lon));
 
   // Stars, fixed to the screen, seeded so every visit looks the same
   let seed = 7;
@@ -119,11 +121,12 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
 
   const view = new View();
   let w = 0, h = 0;
-  let spin = 0;
+  let elapsed = 0;
   let last = 0;
   let visible = true;
   let raf = 0;
   const eye: Vec = [0, 0.18, 3.4];
+  const eyeDistance = Math.hypot(...eye);
 
   // Rotate the globe in place: spin about the pole, then a fixed tilt toward us
   let cs = 1, sn = 0;
@@ -149,14 +152,11 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
 
   function layout() {
     ({ w, h } = fitCanvas(canvas, ctx!, 2));
-    const wide = w >= 900;
-    // Wide screens: the globe sits to the right of the headline. Phones: low, behind the copy.
-    const scale = wide ? Math.min(h * 0.33, w * 0.21) : Math.min(w * 0.62, h * 0.34);
-    const shiftX = wide ? w * 0.25 : w * 0.16;
-    const shiftY = wide ? h * 0.02 : h * 0.24;
-    view.set({ eye, target: [0, 0, 0], fov: 30 }, w, h, shiftX, shiftY);
+    // The scene has its own space in the layout, so the same framing works beside or below the copy.
+    const scale = Math.min(w * 0.405, h * 0.44);
+    view.set({ eye, target: [0, 0, 0], fov: 30 }, w, h, 0, -h * 0.02);
     // Focal length chosen so the globe's radius is about `scale` pixels on screen
-    view.focal = scale * Math.hypot(...eye);
+    view.focal = scale * eyeDistance;
     view.haze = 99;
   }
 
@@ -193,24 +193,25 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
     const moving = motionAllowed();
     const dt = last ? Math.min(64, now - last) : 16;
     last = now;
-    if (moving) spin += dt * 0.0000075 * 360;
+    if (moving) elapsed += dt / 1000;
+    // Use an animation clock so resuming never jumps to wall-clock time.
+    const still = elapsed === 0;
     // Start with the Gulf and the Atlantic facing us
-    const a = (88 + spin) * DEG;
+    const a = (88 + elapsed * 2.7) * DEG;
     cs = Math.cos(a); sn = Math.sin(a);
-    const time = now / 1000;
 
     ctx!.clearRect(0, 0, w, h);
 
     // Stars
     for (const s of stars) {
-      const tw = moving ? 0.75 + 0.25 * Math.sin(time * 0.8 + s.tw) : 1;
+      const tw = still ? 1 : 0.75 + 0.25 * Math.sin(elapsed * 0.8 + s.tw);
       ctx!.fillStyle = s.warm ? `rgb(${palette.amber.join(' ')} / ${s.a * tw})` : `rgb(${palette.ash.join(' ')} / ${s.a * tw})`;
       ctx!.fillRect(s.x * w, s.y * h, s.r, s.r);
     }
 
     // Glass glow behind the globe: violet and cyan, like the Katmai art
     const c = project([0, 0, 0])!;
-    const R = view.focal / Math.hypot(...eye);
+    const R = view.focal / eyeDistance;
     const g = ctx!.createRadialGradient(c[0], c[1], R * 0.7, c[0], c[1], R * 1.9);
     g.addColorStop(0, 'rgb(111 82 255 / 0.16)');
     g.addColorStop(0.45, 'rgb(143 227 255 / 0.05)');
@@ -227,15 +228,12 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
     ctx!.lineWidth = 1;
     ctx!.stroke();
 
-    // Orbit behind the planet first, so the planet covers its far side
-    strokeVecs(orbit, palette.glacier, 0.5, 1, [3, 5]);
-
     for (const ring of grat) strokeVecs(ring, palette.ash, 0.07, 0.8);
 
     // Land, shaded toward the limb
     for (const d of dots) {
       const p = rot(d);
-      const facing = (p[0] * eye[0] + p[1] * eye[1] + p[2] * eye[2]) / Math.hypot(...eye);
+      const facing = (p[0] * eye[0] + p[1] * eye[1] + p[2] * eye[2]) / eyeDistance;
       if (facing < 0.3) continue;
       const s = project(p);
       if (!s) continue;
@@ -248,7 +246,7 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
     // Lanes and cargo
     for (let i = 0; i < lanes.length; i++) {
       strokeVecs(lanes[i], palette.amber, 0.38, 1);
-      const t = ((moving ? time * 0.045 : 0.55) + i * 0.137) % 1;
+      const t = (0.55 + elapsed * 0.045 + i * 0.137) % 1;
       const pt = lanes[i][Math.floor(t * (lanes[i].length - 1))];
       const p = rot(pt);
       if (!hidden(p)) {
@@ -261,8 +259,8 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
     }
 
     // Ports and chokepoints
-    for (const place of [...data.ports, ...data.chokepoints]) {
-      const p = rot(toVec(place.lat, place.lon));
+    for (const waypoint of waypoints) {
+      const p = rot(waypoint);
       if (hidden(p)) continue;
       const s = project(p);
       if (!s) continue;
@@ -274,16 +272,16 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
 
     // The path to orbit, then the terminals on top
     for (let i = 0; i < ascents.length; i++) {
-      const phase = moving ? ((time * 0.12 + i * 0.33) % 1.4) / 1.4 : 1;
+      const phase = still ? 1 : ((elapsed * 0.12 + i * 0.33 + 0.4) % 1.4) / 1.4;
       strokeVecs(ascents[i], palette.glacier, 0.75, 1.2, undefined, Math.min(1, phase * 1.3));
     }
-    strokeVecs(orbit, palette.glacier, 0.6, 1, [3, 5]);
-    for (const t of data.terminals) {
-      const p = rot(toVec(t.lat, t.lon));
+    strokeVecs(orbit, palette.glacier, 0.78, 1, [3, 5]);
+    for (const terminal of terminalPoints) {
+      const p = rot(terminal);
       if (hidden(p)) continue;
       const s = project(p);
       if (!s) continue;
-      const pulse = moving ? (time * 0.6) % 1 : 0.4;
+      const pulse = (elapsed * 0.6 + 0.4) % 1;
       ctx!.strokeStyle = `rgb(${palette.amber.join(' ')} / ${0.7 * (1 - pulse)})`;
       ctx!.lineWidth = 1;
       ctx!.beginPath();
@@ -295,6 +293,7 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
       ctx!.fill();
     }
 
+    if (!canvas.hasAttribute('data-ready')) canvas.dataset.ready = 'true';
     if (moving && visible && !document.hidden) raf = requestAnimationFrame(frame);
     else raf = 0;
   }
@@ -312,5 +311,4 @@ export function mountGlobe(canvas: HTMLCanvasElement, data: Data) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) kick(); }).observe(canvas);
   document.addEventListener('visibilitychange', kick);
   document.addEventListener('starports:motion', kick);
-  canvas.dataset.ready = 'true';
 }
