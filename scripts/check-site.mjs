@@ -14,8 +14,15 @@ import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
+const base = (process.env.STARPORTS_BASE_PATH ?? '').replace(/\/$/, '');
 const failures = [];
 const fail = (msg) => failures.push(msg);
+
+function localFile(url) {
+  const path = url.split(/[?#]/)[0];
+  if (!path.startsWith(`${base}/`)) return null;
+  return join(dist, path.slice(base.length + 1) || 'index.html');
+}
 
 const decode = (s) =>
   s
@@ -79,9 +86,8 @@ for (const href of hrefs) {
   } else if (href.startsWith('mailto:')) {
     if (!href.startsWith('mailto:contact@starports.ai')) fail(`Mail link to the wrong address: ${href}`);
   } else if (href.startsWith('/')) {
-    const path = href.split(/[?#]/)[0];
-    const file = join(dist, path === '/' ? 'index.html' : path);
-    if (!existsSync(file) && !existsSync(`${file}.html`)) fail(`Broken link: ${href}`);
+    const file = localFile(href);
+    if (!file || (!existsSync(file) && !existsSync(`${file}.html`))) fail(`Broken link: ${href}`);
   } else if (/^https:\/\/starports\.ai\//.test(href)) {
     // canonical and og:url
   } else {
@@ -90,7 +96,10 @@ for (const href of hrefs) {
 }
 for (const m of page.matchAll(/\ssrc="([^"]+)"/g)) {
   if (!m[1].startsWith('/')) fail(`Script or image from another host: ${m[1]}`);
-  else if (!existsSync(join(dist, m[1]))) fail(`Missing file: ${m[1]}`);
+  else {
+    const file = localFile(m[1]);
+    if (!file || !existsSync(file)) fail(`Missing file: ${m[1]}`);
+  }
 }
 console.log(`Links: ${hrefs.length} checked, ${ids.size} ids on the page`);
 
