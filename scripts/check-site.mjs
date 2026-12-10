@@ -58,8 +58,10 @@ const have = corpus(page).toLowerCase();
 
 // Glyphs that were decoration, not words: bullets and arrows
 const decoration = /^[●↓↑→←·\s]+$/;
+// The contact form replaced the mail address on Dec 4, 2026, so the address is no longer on the page.
+const retired = new Set(['contact@starports.ai']);
 const oldPhrases = [...new Set(phrases(legacy).map((p) => p.replace(/[↑↓→]/g, '').replace(/[ ]/g, '').trim()))].filter(
-  (p) => p && !decoration.test(p) && p !== '0',
+  (p) => p && !decoration.test(p) && p !== '0' && !retired.has(p),
 );
 let missing = 0;
 for (const p of oldPhrases) {

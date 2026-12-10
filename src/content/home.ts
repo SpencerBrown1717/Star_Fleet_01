@@ -261,12 +261,12 @@ export const contact = {
   title: ['Bring us', 'your cargo.'],
   body: 'If you move something that ends up in space, or you own the water, the land, or the capital that gets it there, talk to us.',
   routes: [
-    { title: 'Shippers and launch providers', detail: 'Berths · slots' },
-    { title: 'Ports, states, and parishes', detail: 'Land · jobs' },
-    { title: 'Capital partners', detail: 'Structure · phasing' },
-    { title: 'Energy and propellant', detail: 'Supply · storage' },
-    { title: 'Insurance and reinsurance', detail: 'Risk · capacity' },
-    { title: 'Careers', detail: 'Marine · terminal · engineering' },
+    { id: 'shippers', title: 'Shippers and launch providers', detail: 'Berths · slots' },
+    { id: 'ports', title: 'Ports, states, and parishes', detail: 'Land · jobs' },
+    { id: 'capital', title: 'Capital partners', detail: 'Structure · phasing' },
+    { id: 'energy', title: 'Energy and propellant', detail: 'Supply · storage' },
+    { id: 'insurance', title: 'Insurance and reinsurance', detail: 'Risk · capacity' },
+    { id: 'careers', title: 'Careers', detail: 'Marine · terminal · engineering' },
   ],
 };
 
@@ -285,7 +285,7 @@ export const footer = {
     {
       title: 'Contact',
       links: [
-        { label: 'contact@starports.ai', href: 'mailto:contact@starports.ai' },
+        { label: 'Write to us', href: '#contact' },
         { label: 'Partnerships', href: '#contact' },
         { label: 'Capital', href: '#contact' },
         { label: 'Careers', href: '#contact' },

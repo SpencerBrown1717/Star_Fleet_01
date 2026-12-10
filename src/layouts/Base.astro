@@ -27,8 +27,12 @@ const jsonLd = {
   '@type': 'Organization',
   name: 'Starports',
   url: 'https://starports.ai/',
-  email: site.email,
   slogan: 'Dock to orbit.',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'general inquiry',
+    url: 'https://starports.ai/#contact',
+  },
   description:
     'Starports is a global shipping and infrastructure company. It owns and operates the ships, cranes, docks, trucks, propellant, and land that move cargo from any port on Earth to a launch pad, at the Space Coast in Florida, Starbase in Texas, and Starbase Louisiana at Pecan Island.',
   foundingDate: '2026',
