@@ -1,32 +1,87 @@
 ---
 import SectionHead from './SectionHead.astro';
-import Button from './Button.astro';
 import { contact } from '../content/home';
-import { site, mailTo } from '../config/site';
+import { formAction } from '../config/site';
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="frame contact-grid">
     <div>
       <SectionHead index={contact.index} eyebrow={contact.eyebrow} title={contact.title} id="contact-title" intro={contact.body} />
-      <div class="contact-cta">
-        <Button href={mailTo()} size="lg" data-cta="contact">{site.email}</Button>
-      </div>
+      <ul class="routes" aria-label="Who to write about what">
+        {
+          contact.routes.map((route) => (
+            <li>
+              <a href="#contact-form" data-audience={route.id}>
+                <span class="route-title">{route.title}</span>
+                <span class="route-detail">{route.detail}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <ul class="routes" aria-label="Who to write about what">
-      {
-        contact.routes.map((route) => (
-          <li>
-            <a href={mailTo(route.title)}>
-              <span class="route-title">{route.title}</span>
-              <span class="route-detail">{route.detail}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+
+    <form class="contact-form" id="contact-form" action={formAction} method="post" accept-charset="UTF-8">
+      <input type="hidden" name="_redirect" value="/thanks" />
+      <input type="hidden" name="_append" value="false" />
+      <input type="hidden" name="_email.subject" value="Starports inquiry" />
+
+      <p class="honeypot" aria-hidden="true">
+        <label for="contact-website">Leave this field blank</label>
+        <input id="contact-website" type="text" name="_honeypot" tabindex="-1" autocomplete="off" />
+      </p>
+
+      <div class="fields">
+        <p class="field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="200" />
+        </p>
+        <p class="field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </p>
+      </div>
+
+      <p class="field">
+        <label for="contact-company">Company</label>
+        <input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="200" />
+      </p>
+
+      <p class="field">
+        <label for="contact-who">Who you are</label>
+        <select id="contact-who" name="who" required>
+          <option value="" disabled selected>Select one</option>
+          {contact.routes.map((route) => <option value={route.id}>{route.title}</option>)}
+        </select>
+      </p>
+
+      <p class="field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea>
+      </p>
+
+      <div class="contact-cta">
+        <button class="button button--primary button--lg" type="submit" data-cta="contact">Send message</button>
+      </div>
+    </form>
   </div>
 </section>
+
+<script>
+  const who = document.querySelector<HTMLSelectElement>('#contact-who');
+  const pick = (id: string | undefined) => {
+    if (!who || !id) return;
+    if (![...who.options].some((option) => option.value === id)) return;
+    who.value = id;
+  };
+
+  pick(new URLSearchParams(location.search).get('who') ?? undefined);
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-audience]').forEach((link) => {
+    link.addEventListener('click', () => pick(link.dataset.audience));
+  });
+</script>
 
 <style>
   .contact {
@@ -44,21 +99,12 @@ import { site, mailTo } from '../config/site';
     .contact-grid {
       grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
       gap: var(--gutter);
+      align-items: start;
     }
   }
 
-  .contact-cta {
-    margin-top: 32px;
-  }
-
-  .contact-cta :global(.button) {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
   .routes {
-    margin: 0;
+    margin: 32px 0 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--hairline);
@@ -90,5 +136,85 @@ import { site, mailTo } from '../config/site';
 
   .routes a:hover .route-title {
     color: var(--amethyst-hot);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .honeypot {
+    display: none;
+  }
+
+  .fields {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .fields {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field,
+  .contact-cta {
+    margin: 0;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--color-ash);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--color-ash);
+    background: var(--night-raised);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-button);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .field textarea {
+    min-height: 10rem;
+    resize: vertical;
+  }
+
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-pumice) 50%),
+      linear-gradient(135deg, var(--color-pumice) 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-glacier);
+    outline-offset: 2px;
+    border-color: transparent;
+  }
+
+  .contact-cta :global(.button) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    appearance: none;
+    border: 0;
   }
 </style>
