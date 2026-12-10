@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import { earlyAccess } from '../../content/early-access';
+---
+
+<Base title="You are on the list · Starports" noindex bare>
+  <section class="joined">
+    <div class="frame">
+      <p class="joined-eyebrow">{earlyAccess.eyebrow}</p>
+      <h1 class="joined-title">{earlyAccess.joinedTitle}</h1>
+      <p class="joined-text">{earlyAccess.joined}</p>
+      <div class="joined-cta"><Button href="/" size="lg">Back to Starports</Button></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .joined {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: var(--nav-h);
+  }
+
+  .joined-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-amber);
+  }
+
+  .joined-title {
+    margin-top: 16px;
+    font-size: var(--t-display);
+  }
+
+  .joined-text {
+    margin-top: 20px;
+    font-size: var(--t-lead);
+    color: rgb(232 230 225 / 0.8);
+  }
+
+  .joined-cta {
+    margin-top: 32px;
+  }
+</style>

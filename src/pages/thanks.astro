@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base title="Message received · Starports" noindex bare>
+  <section class="thanks">
+    <div class="frame">
+      <p class="thanks-eyebrow">Contact</p>
+      <h1 class="thanks-title">Message received.</h1>
+      <p class="thanks-text">Thank you. We have your note and will write back.</p>
+      <div class="thanks-cta"><Button href="/" size="lg">Back to Starports</Button></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: var(--nav-h);
+  }
+
+  .thanks-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    color: var(--color-amber);
+  }
+
+  .thanks-title {
+    margin-top: 16px;
+    font-size: var(--t-display);
+  }
+
+  .thanks-text {
+    margin-top: 20px;
+    font-size: var(--t-lead);
+    color: rgb(232 230 225 / 0.8);
+  }
+
+  .thanks-cta {
+    margin-top: 32px;
+  }
+</style>
